@@ -44,4 +44,4 @@ Microsoft Learn MCP использовался для поиска докуме�
 
 ![Вызов Microsoft Docs Search и фактический ответ Microsoft Learn MCP](mcp-call.png)
 
-[Отчёт](report.docx) · [Паспорт проекта](project-plan.md) · [Данные опроса](docs/user-research.md) · [Источники каталога](docs/catalog.md)
+[Презентация для защиты](presentation.html) · [Отчёт](report.docx) · [Паспорт проекта](project-plan.md) · [Данные опроса](docs/user-research.md) · [Источники каталога](docs/catalog.md)
