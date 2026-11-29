@@ -1,0 +1,643 @@
+[
+  {
+    "key": "q126877",
+    "name": "Парк Горького",
+    "category": "Прогулки",
+    "latitude": 55.731169,
+    "longitude": 37.603197,
+    "sourceUrl": "https://ru.wikipedia.org/wiki/%D0%9F%D0%B0%D1%80%D0%BA_%D0%93%D0%BE%D1%80%D1%8C%D0%BA%D0%BE%D0%B3%D0%BE_(%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0)",
+    "verifiedOn": "2026-11-29"
+  },
+  {
+    "key": "q2375145",
+    "name": "Парк «Сокольники»",
+    "category": "Прогулки",
+    "latitude": 55.80028,
+    "longitude": 37.67417,
+    "sourceUrl": "https://ru.wikipedia.org/wiki/%D0%A1%D0%BE%D0%BA%D0%BE%D0%BB%D1%8C%D0%BD%D0%B8%D0%BA%D0%B8_(%D0%BF%D0%B0%D1%80%D0%BA)",
+    "verifiedOn": "2026-11-29",
+    "qualityRating": {
+      "score": 97.32,
+      "year": 2022,
+      "sourceUrl": "https://park-kuzminki.ru/upload/files/NOK_2022.pdf"
+    },
+    "photo": {
+      "url": "/places/q2375145.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0,_%D0%A1%D0%BE%D0%BA%D0%BE%D0%BB%D1%8C%D0%BD%D0%B8%D0%BA%D0%B802.JPG",
+      "author": "Alexx Zimin",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  {
+    "key": "q652464",
+    "name": "Музей-заповедник «Коломенское»",
+    "category": "Прогулки",
+    "latitude": 55.66767,
+    "longitude": 37.66657,
+    "sourceUrl": "https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D0%BB%D0%BE%D0%BC%D0%B5%D0%BD%D1%81%D0%BA%D0%BE%D0%B5",
+    "verifiedOn": "2026-11-29"
+  },
+  {
+    "key": "q4345249",
+    "name": "Парк Победы",
+    "category": "Прогулки",
+    "latitude": 55.73167,
+    "longitude": 37.50667,
+    "sourceUrl": "https://ru.wikipedia.org/wiki/%D0%9F%D0%B0%D1%80%D0%BA_%D0%9F%D0%BE%D0%B1%D0%B5%D0%B4%D1%8B_(%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0)",
+    "verifiedOn": "2026-11-29"
+  },
+  {
+    "key": "q3162344",
+    "name": "Нескучный сад",
+    "category": "Прогулки",
+    "latitude": 55.71611,
+    "longitude": 37.58806,
+    "sourceUrl": "https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D1%81%D0%BA%D1%83%D1%87%D0%BD%D1%8B%D0%B9_%D1%81%D0%B0%D0%B4",
+    "verifiedOn": "2026-11-29"
+  },
+  {
+    "key": "q962445",
+    "name": "Патриаршие пруды",
+    "category": "Прогулки",
+    "latitude": 55.7639,
+    "longitude": 37.5919,
+    "sourceUrl": "https://ru.wikipedia.org/wiki/%D0%9F%D0%B0%D1%82%D1%80%D0%B8%D0%B0%D1%80%D1%88%D0%B8%D0%B5_%D0%BF%D1%80%D1%83%D0%B4%D1%8B",
+    "verifiedOn": "2026-11-29"
+  },
+  {
+    "key": "q2458029",
+    "name": "Чистые пруды",
+    "category": "Прогулки",
+    "latitude": 55.7611,
+    "longitude": 37.6444,
+    "sourceUrl": "https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D1%82%D1%8B%D0%B5_%D0%BF%D1%80%D1%83%D0%B4%D1%8B",
+    "verifiedOn": "2026-11-29",
+    "photo": {
+      "url": "/places/q2458029.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Clean_Ponds,_an_Evening,_October_2023.jpg",
+      "author": "Vasilii Martynov",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  {
+    "key": "q1472498",
+    "name": "Александровский сад",
+    "category": "Прогулки",
+    "latitude": 55.752345,
+    "longitude": 37.613701,
+    "sourceUrl": "https://ru.wikipedia.org/wiki/%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9_%D1%81%D0%B0%D0%B4_(%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0)",
+    "verifiedOn": "2026-11-29",
+    "photo": {
+      "url": "/places/q1472498.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Alexander_Garden_Gates.JPG",
+      "author": "Минеева Ю. (Julmin)",
+      "license": "CC BY-SA 1.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/1.0"
+    }
+  },
+  {
+    "key": "q894653",
+    "name": "Главный ботанический сад имени Н. В. Цицина РАН",
+    "category": "Прогулки",
+    "latitude": 55.8392,
+    "longitude": 37.6008,
+    "sourceUrl": "https://ru.wikipedia.org/wiki/%D0%93%D0%BB%D0%B0%D0%B2%D0%BD%D1%8B%D0%B9_%D0%B1%D0%BE%D1%82%D0%B0%D0%BD%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9_%D1%81%D0%B0%D0%B4_%D0%B8%D0%BC%D0%B5%D0%BD%D0%B8_%D0%9D._%D0%92._%D0%A6%D0%B8%D1%86%D0%B8%D0%BD%D0%B0_%D0%A0%D0%90%D0%9D",
+    "verifiedOn": "2026-11-29"
+  },
+  {
+    "key": "q99296",
+    "name": "Битцевский лес",
+    "category": "Прогулки",
+    "latitude": 55.618556,
+    "longitude": 37.564417,
+    "sourceUrl": "https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D1%82%D1%86%D0%B5%D0%B2%D1%81%D0%BA%D0%B8%D0%B9_%D0%BB%D0%B5%D1%81",
+    "verifiedOn": "2026-11-29"
+  },
+  {
+    "key": "q4260387",
+    "name": "Лефортовский парк",
+    "category": "Прогулки",
+    "latitude": 55.765,
+    "longitude": 37.69083,
+    "sourceUrl": "https://ru.wikipedia.org/wiki/%D0%9B%D0%B5%D1%84%D0%BE%D1%80%D1%82%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9_%D0%BF%D0%B0%D1%80%D0%BA",
+    "verifiedOn": "2026-11-29"
+  },
+  {
+    "key": "q4412172",
+    "name": "Парк «Северное Тушино»",
+    "category": "Прогулки",
+    "latitude": 55.8542,
+    "longitude": 37.4539,
+    "sourceUrl": "https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D0%B2%D0%B5%D1%80%D0%BD%D0%BE%D0%B5_%D0%A2%D1%83%D1%88%D0%B8%D0%BD%D0%BE_(%D0%BF%D0%B0%D1%80%D0%BA)",
+    "verifiedOn": "2026-11-29",
+    "photo": {
+      "url": "/places/q4412172.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%9F%D0%B0%D1%80%D0%BA_%D0%A1%D0%B5%D0%B2%D0%B5%D1%80%D0%BD%D0%BE%D0%B5_%D0%A2%D1%83%D1%88%D0%B8%D0%BD%D0%BE.jpg",
+      "author": "LeoKand",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "qualityRating": {
+      "score": 95.94,
+      "year": 2022,
+      "sourceUrl": "https://park-kuzminki.ru/upload/files/NOK_2022.pdf"
+    }
+  },
+  {
+    "key": "q4169267",
+    "name": "Парк «Дубки»",
+    "category": "Прогулки",
+    "latitude": 55.82056,
+    "longitude": 37.56639,
+    "sourceUrl": "https://ru.wikipedia.org/wiki/%D0%94%D1%83%D0%B1%D0%BA%D0%B8_(%D0%BF%D0%B0%D1%80%D0%BA,_%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0)",
+    "verifiedOn": "2026-11-29"
+  },
+  {
+    "key": "q855493",
+    "name": "ВДНХ",
+    "category": "Прогулки",
+    "latitude": 55.82452,
+    "longitude": 37.638958,
+    "sourceUrl": "https://ru.wikipedia.org/wiki/%D0%92%D1%8B%D1%81%D1%82%D0%B0%D0%B2%D0%BA%D0%B0_%D0%B4%D0%BE%D1%81%D1%82%D0%B8%D0%B6%D0%B5%D0%BD%D0%B8%D0%B9_%D0%BD%D0%B0%D1%80%D0%BE%D0%B4%D0%BD%D0%BE%D0%B3%D0%BE_%D1%85%D0%BE%D0%B7%D1%8F%D0%B9%D1%81%D1%82%D0%B2%D0%B0",
+    "verifiedOn": "2026-11-29",
+    "photo": {
+      "url": "/places/q855493.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Moscow._VDNKh_DSC_3753_2350.jpg",
+      "author": "Alexxx1979",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  {
+    "key": "q4125817",
+    "name": "Усадьба Воронцово",
+    "category": "Прогулки",
+    "latitude": 55.6665,
+    "longitude": 37.5326,
+    "sourceUrl": "https://ru.wikipedia.org/wiki/%D0%92%D0%BE%D1%80%D0%BE%D0%BD%D1%86%D0%BE%D0%B2%D0%BE_(%D1%83%D1%81%D0%B0%D0%B4%D1%8C%D0%B1%D0%B0)",
+    "verifiedOn": "2026-11-29",
+    "qualityRating": {
+      "score": 97.38,
+      "year": 2022,
+      "sourceUrl": "https://park-kuzminki.ru/upload/files/NOK_2022.pdf"
+    }
+  },
+  {
+    "key": "q4125264",
+    "name": "Воробьёвская набережная",
+    "category": "Прогулки",
+    "latitude": 55.71778,
+    "longitude": 37.53972,
+    "sourceUrl": "https://ru.wikipedia.org/wiki/%D0%92%D0%BE%D1%80%D0%BE%D0%B1%D1%8C%D1%91%D0%B2%D1%81%D0%BA%D0%B0%D1%8F_%D0%BD%D0%B0%D0%B1%D0%B5%D1%80%D0%B5%D0%B6%D0%BD%D0%B0%D1%8F",
+    "verifiedOn": "2026-11-29"
+  },
+  {
+    "key": "q4365734",
+    "name": "Площадь Революции",
+    "category": "Прогулки",
+    "latitude": 55.7575,
+    "longitude": 37.619697,
+    "sourceUrl": "https://ru.wikipedia.org/wiki/%D0%9F%D0%BB%D0%BE%D1%89%D0%B0%D0%B4%D1%8C_%D0%A0%D0%B5%D0%B2%D0%BE%D0%BB%D1%8E%D1%86%D0%B8%D0%B8_(%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0)",
+    "verifiedOn": "2026-11-29"
+  },
+  {
+    "key": "q1140429",
+    "name": "Государственный исторический музей",
+    "category": "Культура",
+    "latitude": 55.75528,
+    "longitude": 37.617722,
+    "sourceUrl": "https://ru.wikipedia.org/wiki/%D0%93%D0%BE%D1%81%D1%83%D0%B4%D0%B0%D1%80%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B8%D1%81%D1%82%D0%BE%D1%80%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9_%D0%BC%D1%83%D0%B7%D0%B5%D0%B9",
+    "verifiedOn": "2026-11-29",
+    "photo": {
+      "url": "/places/q1140429.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Museo_Estatal_de_Historia,_Mosc%C3%BA,_Rusia,_2016-10-03,_DD_49.jpg",
+      "author": "Diego Delso",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  {
+    "key": "q183334",
+    "name": "Третьяковская галерея",
+    "category": "Культура",
+    "latitude": 55.741331,
+    "longitude": 37.620364,
+    "sourceUrl": "https://ru.wikipedia.org/wiki/%D0%A2%D1%80%D0%B5%D1%82%D1%8C%D1%8F%D0%BA%D0%BE%D0%B2%D1%81%D0%BA%D0%B0%D1%8F_%D0%B3%D0%B0%D0%BB%D0%B5%D1%80%D0%B5%D1%8F",
+    "verifiedOn": "2026-11-29",
+    "photo": {
+      "url": "/places/q183334.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Moscow_05-2012_TretyakovGallery.jpg",
+      "author": "A.Savin",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+  },
+  {
+    "key": "q4872",
+    "name": "Государственный музей изобразительных искусств имени А. С. Пушкина",
+    "category": "Культура",
+    "latitude": 55.747286,
+    "longitude": 37.605086,
+    "sourceUrl": "https://ru.wikipedia.org/wiki/%D0%93%D0%BE%D1%81%D1%83%D0%B4%D0%B0%D1%80%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%BC%D1%83%D0%B7%D0%B5%D0%B9_%D0%B8%D0%B7%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D1%85_%D0%B8%D1%81%D0%BA%D1%83%D1%81%D1%81%D1%82%D0%B2_%D0%B8%D0%BC%D0%B5%D0%BD%D0%B8_%D0%90._%D0%A1._%D0%9F%D1%83%D1%88%D0%BA%D0%B8%D0%BD%D0%B0",
+    "verifiedOn": "2026-11-29",
+    "photo": {
+      "url": "/places/q4872.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gmii.jpg",
+      "author": "user:Ghirlandajo",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  },
+  {
+    "key": "q1958047",
+    "name": "Музей Москвы",
+    "category": "Культура",
+    "latitude": 55.736672,
+    "longitude": 37.591856,
+    "sourceUrl": "https://ru.wikipedia.org/wiki/%D0%9C%D1%83%D0%B7%D0%B5%D0%B9_%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D1%8B",
+    "verifiedOn": "2026-11-29",
+    "photo": {
+      "url": "/places/q1958047.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Proviantskiye_sklady_08_by_shakko.jpg",
+      "author": "shakko",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+  },
+  {
+    "key": "q4304214",
+    "name": "Московский музей современного искусства",
+    "category": "Культура",
+    "latitude": 55.767367,
+    "longitude": 37.613686,
+    "sourceUrl": "https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D1%81%D0%BA%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9_%D0%BC%D1%83%D0%B7%D0%B5%D0%B9_%D1%81%D0%BE%D0%B2%D1%80%D0%B5%D0%BC%D0%B5%D0%BD%D0%BD%D0%BE%D0%B3%D0%BE_%D0%B8%D1%81%D0%BA%D1%83%D1%81%D1%81%D1%82%D0%B2%D0%B0",
+    "verifiedOn": "2026-11-29",
+    "photo": {
+      "url": "/places/q4304214.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Petrovka25_MMOMA.jpg",
+      "author": "Inna vorobyova",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  {
+    "key": "q1107243",
+    "name": "Государственный Дарвиновский музей",
+    "category": "Культура",
+    "latitude": 55.690683,
+    "longitude": 37.561439,
+    "sourceUrl": "https://ru.wikipedia.org/wiki/%D0%93%D0%BE%D1%81%D1%83%D0%B4%D0%B0%D1%80%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%94%D0%B0%D1%80%D0%B2%D0%B8%D0%BD%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9_%D0%BC%D1%83%D0%B7%D0%B5%D0%B9",
+    "verifiedOn": "2026-11-29",
+    "qualityRating": {
+      "score": 97.44,
+      "year": 2022,
+      "sourceUrl": "https://park-kuzminki.ru/upload/files/NOK_2022.pdf"
+    }
+  },
+  {
+    "key": "q2049737",
+    "name": "Музей-панорама «Бородинская битва»",
+    "category": "Культура",
+    "latitude": 55.73861,
+    "longitude": 37.52306,
+    "sourceUrl": "https://ru.wikipedia.org/wiki/%D0%91%D0%BE%D1%80%D0%BE%D0%B4%D0%B8%D0%BD%D1%81%D0%BA%D0%B0%D1%8F_%D0%BF%D0%B0%D0%BD%D0%BE%D1%80%D0%B0%D0%BC%D0%B0",
+    "verifiedOn": "2026-11-29"
+  },
+  {
+    "key": "q190689",
+    "name": "Центральный музей Вооружённых сил",
+    "category": "Культура",
+    "latitude": 55.784819,
+    "longitude": 37.617278,
+    "sourceUrl": "https://ru.wikipedia.org/wiki/%D0%A6%D0%B5%D0%BD%D1%82%D1%80%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9_%D0%BC%D1%83%D0%B7%D0%B5%D0%B9_%D0%92%D0%BE%D0%BE%D1%80%D1%83%D0%B6%D1%91%D0%BD%D0%BD%D1%8B%D1%85_%D1%81%D0%B8%D0%BB",
+    "verifiedOn": "2026-11-29"
+  },
+  {
+    "key": "q613676",
+    "name": "Московский зоопарк",
+    "category": "Культура",
+    "latitude": 55.761944,
+    "longitude": 37.577222,
+    "sourceUrl": "https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D1%81%D0%BA%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9_%D0%B7%D0%BE%D0%BE%D0%BF%D0%B0%D1%80%D0%BA",
+    "verifiedOn": "2026-11-29"
+  },
+  {
+    "key": "q138908",
+    "name": "Большой театр",
+    "category": "Культура",
+    "latitude": 55.76028,
+    "longitude": 37.61861,
+    "sourceUrl": "https://ru.wikipedia.org/wiki/%D0%91%D0%BE%D0%BB%D1%8C%D1%88%D0%BE%D0%B9_%D1%82%D0%B5%D0%B0%D1%82%D1%80",
+    "verifiedOn": "2026-11-29",
+    "photo": {
+      "url": "/places/q138908.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Moscow-Bolshoi-Theare-1.jpg",
+      "author": "DmitriyGuryanov",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+  },
+  {
+    "key": "q113072351",
+    "name": "Театр на Таганке",
+    "category": "Культура",
+    "latitude": 55.743614,
+    "longitude": 37.653886,
+    "sourceUrl": "https://ru.wikipedia.org/wiki/%D0%A2%D0%B5%D0%B0%D1%82%D1%80_%D0%BD%D0%B0_%D0%A2%D0%B0%D0%B3%D0%B0%D0%BD%D0%BA%D0%B5",
+    "verifiedOn": "2026-11-29"
+  },
+  {
+    "key": "q1979285",
+    "name": "Театр «Современник»",
+    "category": "Культура",
+    "latitude": 55.761667,
+    "longitude": 37.645833,
+    "sourceUrl": "https://ru.wikipedia.org/wiki/%D0%A1%D0%BE%D0%B2%D1%80%D0%B5%D0%BC%D0%B5%D0%BD%D0%BD%D0%B8%D0%BA_(%D1%82%D0%B5%D0%B0%D1%82%D1%80)",
+    "verifiedOn": "2026-11-29"
+  },
+  {
+    "key": "q215539",
+    "name": "Московская государственная консерватория имени П. И. Чайковского",
+    "category": "Культура",
+    "latitude": 55.756397,
+    "longitude": 37.604228,
+    "sourceUrl": "https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D1%81%D0%BA%D0%BE%D0%B2%D1%81%D0%BA%D0%B0%D1%8F_%D0%B3%D0%BE%D1%81%D1%83%D0%B4%D0%B0%D1%80%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D0%B0%D1%8F_%D0%BA%D0%BE%D0%BD%D1%81%D0%B5%D1%80%D0%B2%D0%B0%D1%82%D0%BE%D1%80%D0%B8%D1%8F_%D0%B8%D0%BC%D0%B5%D0%BD%D0%B8_%D0%9F._%D0%98._%D0%A7%D0%B0%D0%B9%D0%BA%D0%BE%D0%B2%D1%81%D0%BA%D0%BE%D0%B3%D0%BE",
+    "verifiedOn": "2026-11-29"
+  },
+  {
+    "key": "q1048694",
+    "name": "Российская государственная библиотека",
+    "category": "Культура",
+    "latitude": 55.751732,
+    "longitude": 37.608996,
+    "sourceUrl": "https://ru.wikipedia.org/wiki/%D0%A0%D0%BE%D1%81%D1%81%D0%B8%D0%B9%D1%81%D0%BA%D0%B0%D1%8F_%D0%B3%D0%BE%D1%81%D1%83%D0%B4%D0%B0%D1%80%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0",
+    "verifiedOn": "2026-11-29"
+  },
+  {
+    "key": "q4146999",
+    "name": "Музей современной истории России",
+    "category": "Культура",
+    "latitude": 55.766217,
+    "longitude": 37.601722,
+    "sourceUrl": "https://ru.wikipedia.org/wiki/%D0%9C%D1%83%D0%B7%D0%B5%D0%B9_%D1%81%D0%BE%D0%B2%D1%80%D0%B5%D0%BC%D0%B5%D0%BD%D0%BD%D0%BE%D0%B9_%D0%B8%D1%81%D1%82%D0%BE%D1%80%D0%B8%D0%B8_%D0%A0%D0%BE%D1%81%D1%81%D0%B8%D0%B8",
+    "verifiedOn": "2026-11-29"
+  },
+  {
+    "key": "q1304121",
+    "name": "Оружейная палата",
+    "category": "Культура",
+    "latitude": 55.752036,
+    "longitude": 37.6175,
+    "sourceUrl": "https://ru.wikipedia.org/wiki/%D0%9E%D1%80%D1%83%D0%B6%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%BF%D0%B0%D0%BB%D0%B0%D1%82%D0%B0",
+    "verifiedOn": "2026-11-29"
+  },
+  {
+    "key": "q4306979",
+    "name": "Мультимедиа-арт-музей",
+    "category": "Культура",
+    "latitude": 55.7416,
+    "longitude": 37.5987,
+    "sourceUrl": "https://ru.wikipedia.org/wiki/%D0%9C%D1%83%D0%BB%D1%8C%D1%82%D0%B8%D0%BC%D0%B5%D0%B4%D0%B8%D0%B0-%D0%B0%D1%80%D1%82-%D0%BC%D1%83%D0%B7%D0%B5%D0%B9",
+    "verifiedOn": "2026-11-29"
+  },
+  {
+    "key": "q4146725",
+    "name": "Государственный литературный музей",
+    "category": "Культура",
+    "latitude": 55.766381,
+    "longitude": 37.615322,
+    "sourceUrl": "https://ru.wikipedia.org/wiki/%D0%93%D0%BE%D1%81%D1%83%D0%B4%D0%B0%D1%80%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%BB%D0%B8%D1%82%D0%B5%D1%80%D0%B0%D1%82%D1%83%D1%80%D0%BD%D1%8B%D0%B9_%D0%BC%D1%83%D0%B7%D0%B5%D0%B9",
+    "verifiedOn": "2026-11-29"
+  },
+  {
+    "key": "q4127499",
+    "name": "Всероссийский музей декоративного искусства",
+    "category": "Культура",
+    "latitude": 55.774786,
+    "longitude": 37.609192,
+    "sourceUrl": "https://ru.wikipedia.org/wiki/%D0%92%D1%81%D0%B5%D1%80%D0%BE%D1%81%D1%81%D0%B8%D0%B9%D1%81%D0%BA%D0%B8%D0%B9_%D0%BC%D1%83%D0%B7%D0%B5%D0%B9_%D0%B4%D0%B5%D0%BA%D0%BE%D1%80%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D0%BE%D0%B3%D0%BE_%D0%B8%D1%81%D0%BA%D1%83%D1%81%D1%81%D1%82%D0%B2%D0%B0",
+    "verifiedOn": "2026-11-29"
+  },
+  {
+    "key": "q48953878",
+    "name": "Музей Вадима Сидура",
+    "category": "Культура",
+    "latitude": 55.753333,
+    "longitude": 37.798806,
+    "sourceUrl": "https://ru.wikipedia.org/wiki/%D0%9C%D1%83%D0%B7%D0%B5%D0%B9_%D0%92%D0%B0%D0%B4%D0%B8%D0%BC%D0%B0_%D0%A1%D0%B8%D0%B4%D1%83%D1%80%D0%B0",
+    "verifiedOn": "2026-11-29"
+  },
+  {
+    "key": "q4304081",
+    "name": "Московский государственный музей С. А. Есенина",
+    "category": "Культура",
+    "latitude": 55.726644,
+    "longitude": 37.630783,
+    "sourceUrl": "https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D1%81%D0%BA%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9_%D0%B3%D0%BE%D1%81%D1%83%D0%B4%D0%B0%D1%80%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%BC%D1%83%D0%B7%D0%B5%D0%B9_%D0%A1._%D0%90._%D0%95%D1%81%D0%B5%D0%BD%D0%B8%D0%BD%D0%B0",
+    "verifiedOn": "2026-11-29"
+  },
+  {
+    "key": "q15272755",
+    "name": "Кафе Пушкинъ",
+    "category": "Еда",
+    "latitude": 55.762312,
+    "longitude": 37.603787,
+    "sourceUrl": "https://ru.wikipedia.org/wiki/%D0%9A%D0%B0%D1%84%D0%B5_%D0%9F%D1%83%D1%88%D0%BA%D0%B8%D0%BD%D1%8A",
+    "verifiedOn": "2026-11-29"
+  },
+  {
+    "key": "q20113579",
+    "name": "Даниловский рынок",
+    "category": "Еда",
+    "latitude": 55.712139,
+    "longitude": 37.620611,
+    "sourceUrl": "https://ru.wikipedia.org/wiki/%D0%94%D0%B0%D0%BD%D0%B8%D0%BB%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9_%D1%80%D1%8B%D0%BD%D0%BE%D0%BA",
+    "verifiedOn": "2026-11-29",
+    "photo": {
+      "url": "/places/q20113579.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Moscow,_Danilovsky_Market,_April_2025_07.jpg",
+      "author": "Retired electrician",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    }
+  },
+  {
+    "key": "q41116",
+    "name": "Красная площадь",
+    "category": "Прогулки",
+    "latitude": 55.754167,
+    "longitude": 37.62,
+    "sourceUrl": "https://www.wikidata.org/wiki/Q41116",
+    "verifiedOn": "2026-11-29"
+  },
+  {
+    "key": "q29587",
+    "name": "Усадьба Кусково",
+    "category": "Прогулки",
+    "latitude": 55.735278,
+    "longitude": 37.8075,
+    "sourceUrl": "https://www.wikidata.org/wiki/Q29587",
+    "verifiedOn": "2026-11-29"
+  },
+  {
+    "key": "q1790299",
+    "name": "Крутицкое подворье",
+    "category": "Прогулки",
+    "latitude": 55.7275,
+    "longitude": 37.658333,
+    "sourceUrl": "https://www.wikidata.org/wiki/Q1790299",
+    "verifiedOn": "2026-11-29"
+  },
+  {
+    "key": "q592880",
+    "name": "Воробьёвы горы",
+    "category": "Прогулки",
+    "latitude": 55.71,
+    "longitude": 37.543,
+    "sourceUrl": "https://www.wikidata.org/wiki/Q592880",
+    "verifiedOn": "2026-11-29"
+  },
+  {
+    "key": "q1511291",
+    "name": "Измайловский парк",
+    "category": "Прогулки",
+    "latitude": 55.777,
+    "longitude": 37.789,
+    "sourceUrl": "https://www.wikidata.org/wiki/Q1511291",
+    "verifiedOn": "2026-11-29"
+  },
+  {
+    "key": "q147994",
+    "name": "Музей-заповедник «Царицыно»",
+    "category": "Прогулки",
+    "latitude": 55.615,
+    "longitude": 37.681944,
+    "sourceUrl": "https://www.wikidata.org/wiki/Q147994",
+    "verifiedOn": "2026-11-29"
+  },
+  {
+    "key": "q3889320",
+    "name": "Сад «Эрмитаж»",
+    "category": "Прогулки",
+    "latitude": 55.771111,
+    "longitude": 37.6075,
+    "sourceUrl": "https://www.wikidata.org/wiki/Q3889320",
+    "verifiedOn": "2026-11-29",
+    "qualityRating": {
+      "score": 97.0,
+      "year": 2022,
+      "sourceUrl": "https://park-kuzminki.ru/upload/files/NOK_2022.pdf"
+    }
+  },
+  {
+    "key": "q19908995",
+    "name": "Парк «Зарядье»",
+    "category": "Прогулки",
+    "latitude": 55.751,
+    "longitude": 37.629,
+    "sourceUrl": "https://www.wikidata.org/wiki/Q19908995",
+    "verifiedOn": "2026-11-29",
+    "qualityRating": {
+      "score": 96.36,
+      "year": 2022,
+      "sourceUrl": "https://park-kuzminki.ru/upload/files/NOK_2022.pdf"
+    }
+  },
+  {
+    "key": "q194474",
+    "name": "Храм Христа Спасителя",
+    "category": "Культура",
+    "latitude": 55.744444,
+    "longitude": 37.605556,
+    "sourceUrl": "https://www.wikidata.org/wiki/Q194474",
+    "verifiedOn": "2026-11-29"
+  },
+  {
+    "key": "q1889165",
+    "name": "Московский Манеж",
+    "category": "Культура",
+    "latitude": 55.753333,
+    "longitude": 37.612222,
+    "sourceUrl": "https://www.wikidata.org/wiki/Q1889165",
+    "verifiedOn": "2026-11-29"
+  },
+  {
+    "key": "q270725",
+    "name": "Новодевичий монастырь",
+    "category": "Культура",
+    "latitude": 55.726111,
+    "longitude": 37.556111,
+    "sourceUrl": "https://www.wikidata.org/wiki/Q270725",
+    "verifiedOn": "2026-11-29"
+  },
+  {
+    "key": "q840812",
+    "name": "Московский Художественный театр",
+    "category": "Культура",
+    "latitude": 55.76,
+    "longitude": 37.613333,
+    "sourceUrl": "https://www.wikidata.org/wiki/Q840812",
+    "verifiedOn": "2026-11-29"
+  },
+  {
+    "key": "q1589656",
+    "name": "Лобное место",
+    "category": "Культура",
+    "latitude": 55.753333,
+    "longitude": 37.6225,
+    "sourceUrl": "https://www.wikidata.org/wiki/Q1589656",
+    "verifiedOn": "2026-11-29"
+  },
+  {
+    "key": "q4304187",
+    "name": "Московский международный дом музыки",
+    "category": "Культура",
+    "latitude": 55.733056,
+    "longitude": 37.646667,
+    "sourceUrl": "https://www.wikidata.org/wiki/Q4304187",
+    "verifiedOn": "2026-11-29"
+  },
+  {
+    "key": "q1638035",
+    "name": "Музей космонавтики",
+    "category": "Культура",
+    "latitude": 55.822733,
+    "longitude": 37.63971,
+    "sourceUrl": "https://www.wikidata.org/wiki/Q1638035",
+    "verifiedOn": "2026-11-29",
+    "qualityRating": {
+      "score": 96.56,
+      "year": 2022,
+      "sourceUrl": "https://park-kuzminki.ru/upload/files/NOK_2022.pdf"
+    }
+  },
+  {
+    "key": "q714163",
+    "name": "Музей архитектуры имени А. В. Щусева",
+    "category": "Культура",
+    "latitude": 55.752369,
+    "longitude": 37.607217,
+    "sourceUrl": "https://www.wikidata.org/wiki/Q714163",
+    "verifiedOn": "2026-11-29"
+  },
+  {
+    "key": "q4173165",
+    "name": "Еврейский музей и центр толерантности",
+    "category": "Культура",
+    "latitude": 55.789167,
+    "longitude": 37.608056,
+    "sourceUrl": "https://www.wikidata.org/wiki/Q4173165",
+    "verifiedOn": "2026-11-29"
+  },
+  {
+    "key": "q4504054",
+    "name": "Музей современного искусства «Гараж»",
+    "category": "Культура",
+    "latitude": 55.727864,
+    "longitude": 37.601597,
+    "sourceUrl": "https://www.wikidata.org/wiki/Q4504054",
+    "verifiedOn": "2026-11-29"
+  }
+]

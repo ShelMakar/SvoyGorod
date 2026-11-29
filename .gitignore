@@ -1,0 +1,43 @@
+# Local settings and credentials
+.env
+.env.*
+!.env.example
+.pgpass
+*.pgpass
+/.aws/
+/.vscode/
+/.idea/
+*.code-workspace
+/.codex/
+/.agents/
+/AGENTS.md
+/skills-lock.json
+
+
+# Dependencies, builds and caches
+/bin/
+node_modules/
+dist/
+.vite/
+.npm/
+coverage/
+*.exe
+*.test
+*.prof
+coverage.out
+*.out
+*.local
+*.pid
+*.pid.lock
+/tmp/
+/.cache/
+*.log
+
+# Local database exports and OS files
+*.dump
+*.backup
+*.sql.gz
+*.sqlite
+*.sqlite3
+.DS_Store
+Thumbs.db

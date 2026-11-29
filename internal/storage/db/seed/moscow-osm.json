@@ -1,0 +1,227 @@
+[
+  {
+    "key": "osm-n11202742391",
+    "name": "Мультикультура",
+    "category": "Еда",
+    "latitude": 55.741715,
+    "longitude": 37.593659,
+    "sourceUrl": "https://www.openstreetmap.org/node/11202742391",
+    "verifiedOn": "2026-11-29"
+  },
+  {
+    "key": "osm-n4868375121",
+    "name": "Кулинарная лавка братьев Караваевых",
+    "category": "Еда",
+    "latitude": 55.743214,
+    "longitude": 37.590366,
+    "sourceUrl": "https://www.openstreetmap.org/node/4868375121",
+    "verifiedOn": "2026-11-29"
+  },
+  {
+    "key": "osm-n9490290256",
+    "name": "Bagebi",
+    "category": "Еда",
+    "latitude": 55.741174,
+    "longitude": 37.593112,
+    "sourceUrl": "https://www.openstreetmap.org/node/9490290256",
+    "verifiedOn": "2026-11-29"
+  },
+  {
+    "key": "osm-n10691274547",
+    "name": "QLO",
+    "category": "Еда",
+    "latitude": 55.76868,
+    "longitude": 37.597729,
+    "sourceUrl": "https://www.openstreetmap.org/node/10691274547",
+    "verifiedOn": "2026-11-29"
+  },
+  {
+    "key": "osm-n10718619385",
+    "name": "Bruni",
+    "category": "Еда",
+    "latitude": 55.765362,
+    "longitude": 37.58934,
+    "sourceUrl": "https://www.openstreetmap.org/node/10718619385",
+    "verifiedOn": "2026-11-29"
+  },
+  {
+    "key": "osm-n10763832313",
+    "name": "Les",
+    "category": "Еда",
+    "latitude": 55.76555,
+    "longitude": 37.592266,
+    "sourceUrl": "https://www.openstreetmap.org/node/10763832313",
+    "verifiedOn": "2026-11-29"
+  },
+  {
+    "key": "osm-n10955397905",
+    "name": "SeDelice",
+    "category": "Еда",
+    "latitude": 55.766494,
+    "longitude": 37.592176,
+    "sourceUrl": "https://www.openstreetmap.org/node/10955397905",
+    "verifiedOn": "2026-11-29"
+  },
+  {
+    "key": "osm-n11906794619",
+    "name": "Maria",
+    "category": "Еда",
+    "latitude": 55.769053,
+    "longitude": 37.596294,
+    "sourceUrl": "https://www.openstreetmap.org/node/11906794619",
+    "verifiedOn": "2026-11-29"
+  },
+  {
+    "key": "osm-n12090300579",
+    "name": "Кофепорт",
+    "category": "Еда",
+    "latitude": 55.767839,
+    "longitude": 37.601339,
+    "sourceUrl": "https://www.openstreetmap.org/node/12090300579",
+    "verifiedOn": "2026-11-29"
+  },
+  {
+    "key": "osm-n10576689488",
+    "name": "CofeFest",
+    "category": "Еда",
+    "latitude": 55.76099,
+    "longitude": 37.639723,
+    "sourceUrl": "https://www.openstreetmap.org/node/10576689488",
+    "verifiedOn": "2026-11-29"
+  },
+  {
+    "key": "osm-n10763832306",
+    "name": "Ø36",
+    "category": "Еда",
+    "latitude": 55.754983,
+    "longitude": 37.642922,
+    "sourceUrl": "https://www.openstreetmap.org/node/10763832306",
+    "verifiedOn": "2026-11-29"
+  },
+  {
+    "key": "osm-n10767176643",
+    "name": "Siyai",
+    "category": "Еда",
+    "latitude": 55.757539,
+    "longitude": 37.634969,
+    "sourceUrl": "https://www.openstreetmap.org/node/10767176643",
+    "verifiedOn": "2026-11-29"
+  },
+  {
+    "key": "osm-n11007120645",
+    "name": "Smart Coffee lab",
+    "category": "Еда",
+    "latitude": 55.75806,
+    "longitude": 37.636165,
+    "sourceUrl": "https://www.openstreetmap.org/node/11007120645",
+    "verifiedOn": "2026-11-29"
+  },
+  {
+    "key": "osm-n11272633132",
+    "name": "Good tea",
+    "category": "Еда",
+    "latitude": 55.757851,
+    "longitude": 37.636604,
+    "sourceUrl": "https://www.openstreetmap.org/node/11272633132",
+    "verifiedOn": "2026-11-29"
+  },
+  {
+    "key": "osm-n11313909044",
+    "name": "Здрасьте! Нам по пасте!",
+    "category": "Еда",
+    "latitude": 55.760841,
+    "longitude": 37.630238,
+    "sourceUrl": "https://www.openstreetmap.org/node/11313909044",
+    "verifiedOn": "2026-11-29"
+  },
+  {
+    "key": "osm-n8981555202",
+    "name": "Gregori",
+    "category": "Еда",
+    "latitude": 55.817168,
+    "longitude": 37.498223,
+    "sourceUrl": "https://www.openstreetmap.org/node/8981555202",
+    "verifiedOn": "2026-11-29"
+  },
+  {
+    "key": "osm-w298072868",
+    "name": "Ветеранский дворик",
+    "category": "Прогулки",
+    "latitude": 55.818984,
+    "longitude": 37.494319,
+    "sourceUrl": "https://www.openstreetmap.org/way/298072868",
+    "verifiedOn": "2026-11-29"
+  },
+  {
+    "key": "osm-w160905859",
+    "name": "Ача-чача",
+    "category": "Еда",
+    "latitude": 55.820493,
+    "longitude": 37.500933,
+    "sourceUrl": "https://www.openstreetmap.org/way/160905859",
+    "verifiedOn": "2026-11-29"
+  },
+  {
+    "key": "osm-n8305712318",
+    "name": "Colorcoffee",
+    "category": "Еда",
+    "latitude": 55.811342,
+    "longitude": 37.497885,
+    "sourceUrl": "https://www.openstreetmap.org/node/8305712318",
+    "verifiedOn": "2026-11-29"
+  },
+  {
+    "key": "osm-w752847311",
+    "name": "Дом культуры МАИ",
+    "category": "Культура",
+    "latitude": 55.810961,
+    "longitude": 37.499043,
+    "sourceUrl": "https://www.openstreetmap.org/way/752847311",
+    "verifiedOn": "2026-11-29"
+  },
+  {
+    "key": "osm-n12792304888",
+    "name": "Пышки КультуRa",
+    "category": "Еда",
+    "latitude": 55.818673,
+    "longitude": 37.484156,
+    "sourceUrl": "https://www.openstreetmap.org/node/12792304888",
+    "verifiedOn": "2026-11-29"
+  },
+  {
+    "key": "osm-n3454298446",
+    "name": "Музей «Экспериментаниум»",
+    "category": "Культура",
+    "latitude": 55.808825,
+    "longitude": 37.510829,
+    "sourceUrl": "https://www.openstreetmap.org/node/3454298446",
+    "verifiedOn": "2026-11-29"
+  },
+  {
+    "key": "osm-w98883394",
+    "name": "Сквер «Арбатец»",
+    "category": "Прогулки",
+    "latitude": 55.803904,
+    "longitude": 37.507817,
+    "sourceUrl": "https://www.openstreetmap.org/way/98883394",
+    "verifiedOn": "2026-11-29"
+  },
+  {
+    "key": "osm-n3682151762",
+    "name": "Центр драматургии и режиссуры. Сцена на Соколе",
+    "category": "Культура",
+    "latitude": 55.804142,
+    "longitude": 37.515578,
+    "sourceUrl": "https://www.openstreetmap.org/node/3682151762",
+    "verifiedOn": "2026-11-29"
+  },
+  {
+    "key": "osm-w24968300",
+    "name": "Чапаевский парк",
+    "category": "Прогулки",
+    "latitude": 55.801314,
+    "longitude": 37.52172,
+    "sourceUrl": "https://www.openstreetmap.org/way/24968300",
+    "verifiedOn": "2026-11-29"
+  }
+]

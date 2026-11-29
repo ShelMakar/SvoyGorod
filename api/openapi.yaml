@@ -1,0 +1,1185 @@
+openapi: "3.1.0"
+info:
+  title: "Свой Город"
+  version: "0.7.0"
+servers:
+  - url: "/api/v1"
+paths:
+  "/health":
+    get:
+      operationId: "getHealth"
+      summary: "Проверить связь с PostgreSQL"
+      responses:
+        "200":
+          description: "Успешный ответ"
+          content:
+            "application/json":
+              schema:
+                type: "object"
+                required: ["status"]
+                properties:
+                  status:
+                    const: "ok"
+        "503":
+          "$ref": "#/components/responses/Error503"
+  "/places":
+    get:
+      operationId: "listPlaces"
+      summary: "Получить публичный каталог"
+      description: "Поиск по подстроке названия без учёта регистра. Максимальная цена применяется строго без допуска подбора. При активном ограничении записи с неизвестной ценой исключаются."
+      security:
+        - {}
+        - sessionCookie: []
+      parameters:
+        - name: "q"
+          in: "query"
+          schema:
+            type: "string"
+            maxLength: 200
+        - name: "category"
+          in: "query"
+          schema:
+            type: "string"
+            maxLength: 80
+        - name: "maxPrice"
+          in: "query"
+          schema:
+            type: "integer"
+            minimum: 0
+            maximum: 2147483647
+      responses:
+        "200":
+          description: "Успешный ответ"
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/PlaceList"
+        "400":
+          "$ref": "#/components/responses/Error400"
+        "503":
+          "$ref": "#/components/responses/Error503"
+  "/places/{id}":
+    parameters:
+      - name: "id"
+        in: "path"
+        required: true
+        schema:
+          type: "integer"
+          format: "int64"
+          minimum: 1
+    get:
+      operationId: "getPlace"
+      summary: "Получить публичную карточку"
+      security:
+        - {}
+        - sessionCookie: []
+      responses:
+        "200":
+          description: "Успешный ответ"
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/Place"
+        "404":
+          "$ref": "#/components/responses/Error404"
+        "503":
+          "$ref": "#/components/responses/Error503"
+  "/auth/register":
+    post:
+      operationId: "register"
+      summary: "Зарегистрироваться"
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              "$ref": "#/components/schemas/Register"
+      responses:
+        "201":
+          description: "Запись сохранена"
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/User"
+          headers:
+            Set-Cookie:
+              description: "Серверная сессия с HttpOnly и SameSite=Lax. При HTTPS используется Secure."
+              schema:
+                type: "string"
+        "400":
+          "$ref": "#/components/responses/Error400"
+        "409":
+          "$ref": "#/components/responses/Error409"
+        "415":
+          "$ref": "#/components/responses/Error415"
+        "429":
+          "$ref": "#/components/responses/Error429"
+        "503":
+          "$ref": "#/components/responses/Error503"
+  "/auth/login":
+    post:
+      operationId: "login"
+      summary: "Войти по username или email"
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              "$ref": "#/components/schemas/Login"
+      responses:
+        "200":
+          description: "Успешный ответ"
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/User"
+          headers:
+            Set-Cookie:
+              description: "Серверная сессия с HttpOnly и SameSite=Lax. При HTTPS используется Secure."
+              schema:
+                type: "string"
+        "400":
+          "$ref": "#/components/responses/Error400"
+        "401":
+          "$ref": "#/components/responses/Error401"
+        "415":
+          "$ref": "#/components/responses/Error415"
+        "429":
+          "$ref": "#/components/responses/Error429"
+        "503":
+          "$ref": "#/components/responses/Error503"
+  "/auth/logout":
+    post:
+      operationId: "logout"
+      summary: "Завершить текущую сессию"
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              type: "object"
+              additionalProperties: false
+      responses:
+        "204":
+          description: "Сессия завершена"
+          headers:
+            Set-Cookie:
+              description: "Серверная сессия с HttpOnly и SameSite=Lax. При HTTPS используется Secure."
+              schema:
+                type: "string"
+        "400":
+          "$ref": "#/components/responses/Error400"
+        "415":
+          "$ref": "#/components/responses/Error415"
+        "503":
+          "$ref": "#/components/responses/Error503"
+  "/me":
+    get:
+      operationId: "getMe"
+      summary: "Получить текущий аккаунт"
+      security:
+        - sessionCookie: []
+      responses:
+        "200":
+          description: "Успешный ответ"
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/User"
+        "401":
+          "$ref": "#/components/responses/Error401"
+        "503":
+          "$ref": "#/components/responses/Error503"
+  "/me/place-categories":
+    get:
+      summary: "Список категорий публичных и своих мест"
+      security:
+        - sessionCookie: []
+      responses:
+        "200":
+          description: "Доступные категории"
+          content:
+            "application/json":
+              schema:
+                type: "object"
+                required: ["items"]
+                properties:
+                  items:
+                    type: "array"
+                    items: {type: "string"}
+        "401":
+          "$ref": "#/components/responses/Error401"
+        "503":
+          "$ref": "#/components/responses/Error503"
+  "/me/places":
+    post:
+      operationId: "createOwnPlace"
+      summary: "Сохранить место по ссылке"
+      security:
+        - sessionCookie: []
+      parameters:
+        - name: "Idempotency-Key"
+          in: "header"
+          schema:
+            type: "string"
+            pattern: "^[A-Za-z0-9_-]{8,100}$"
+          description: "Ключ действия, повтор с тем же ключом и телом возвращает ту же карточку."
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              "$ref": "#/components/schemas/Link"
+      responses:
+        "201":
+          description: "Запись сохранена"
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/Place"
+        "400":
+          "$ref": "#/components/responses/Error400"
+        "401":
+          "$ref": "#/components/responses/Error401"
+        "409":
+          "$ref": "#/components/responses/Error409"
+        "415":
+          "$ref": "#/components/responses/Error415"
+        "503":
+          "$ref": "#/components/responses/Error503"
+  "/me/places/{id}":
+    parameters:
+      - name: "id"
+        in: "path"
+        required: true
+        schema:
+          type: "integer"
+          format: "int64"
+          minimum: 1
+    get:
+      operationId: "getOwnPlace"
+      summary: "Получить свою карточку"
+      security:
+        - sessionCookie: []
+      responses:
+        "200":
+          description: "Успешный ответ"
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/Place"
+        "401":
+          "$ref": "#/components/responses/Error401"
+        "404":
+          "$ref": "#/components/responses/Error404"
+        "503":
+          "$ref": "#/components/responses/Error503"
+    patch:
+      operationId: "patchOwnPlace"
+      summary: "Дополнить свою карточку"
+      security:
+        - sessionCookie: []
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              "$ref": "#/components/schemas/PlacePatch"
+      responses:
+        "200":
+          description: "Успешный ответ"
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/Place"
+        "400":
+          "$ref": "#/components/responses/Error400"
+        "401":
+          "$ref": "#/components/responses/Error401"
+        "404":
+          "$ref": "#/components/responses/Error404"
+        "415":
+          "$ref": "#/components/responses/Error415"
+        "503":
+          "$ref": "#/components/responses/Error503"
+  "/me/plans":
+    get:
+      operationId: listPlans
+      summary: Список личных планов, недавно изменённые первыми
+      security: [{sessionCookie: []}]
+      responses:
+        "200":
+          description: Планы владельца с актуальной сводкой
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items:
+                    type: array
+                    items: {"$ref": "#/components/schemas/Plan"}
+        "401": {"$ref": "#/components/responses/Error401"}
+        "503": {"$ref": "#/components/responses/Error503"}
+    post:
+      operationId: createPlan
+      summary: Сохранить новый личный план
+      security: [{sessionCookie: []}]
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          required: true
+          schema: {type: string, minLength: 1, maxLength: 128}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {"$ref": "#/components/schemas/PlanCreation"}
+      responses:
+        "200": {"$ref": "#/components/responses/SavedPlan"}
+        "201": {"$ref": "#/components/responses/SavedPlan"}
+        "400": {"$ref": "#/components/responses/Error400"}
+        "401": {"$ref": "#/components/responses/Error401"}
+        "404": {"$ref": "#/components/responses/Error404"}
+        "409": {"$ref": "#/components/responses/Error409"}
+        "415": {"$ref": "#/components/responses/Error415"}
+        "503": {"$ref": "#/components/responses/Error503"}
+  "/me/plans/{id}":
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema: {type: integer, format: int64, minimum: 1}
+    get:
+      operationId: getPlan
+      summary: Открыть личный план с текущими данными мест
+      security: [{sessionCookie: []}]
+      responses:
+        "200": {"$ref": "#/components/responses/SavedPlan"}
+        "401": {"$ref": "#/components/responses/Error401"}
+        "404": {"$ref": "#/components/responses/PlanNotFound"}
+        "503": {"$ref": "#/components/responses/Error503"}
+    put:
+      operationId: updatePlan
+      summary: Заменить лимиты и весь упорядоченный состав личного плана
+      security: [{sessionCookie: []}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {"$ref": "#/components/schemas/PlanUpdate"}
+      responses:
+        "200": {"$ref": "#/components/responses/SavedPlan"}
+        "400": {"$ref": "#/components/responses/Error400"}
+        "401": {"$ref": "#/components/responses/Error401"}
+        "404": {"$ref": "#/components/responses/PlanNotFound"}
+        "409":
+          description: Исходная версия плана устарела, код plan_version_conflict
+          content:
+            application/json:
+              schema: {"$ref": "#/components/schemas/Error"}
+        "415": {"$ref": "#/components/responses/Error415"}
+        "503": {"$ref": "#/components/responses/Error503"}
+  "/me/collection":
+    get:
+      operationId: "listCollection"
+      summary: "Получить личные списки и счётчики"
+      security:
+        - sessionCookie: []
+      responses:
+        "200":
+          description: "Успешный ответ"
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/Collection"
+        "401":
+          "$ref": "#/components/responses/Error401"
+        "503":
+          "$ref": "#/components/responses/Error503"
+  "/me/collection/{id}/bookmark":
+    parameters:
+      - name: "id"
+        in: "path"
+        required: true
+        schema:
+          type: "integer"
+          format: "int64"
+          minimum: 1
+    put:
+      operationId: "setBookmark"
+      summary: "Установить или снять личную закладку"
+      security:
+        - sessionCookie: []
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              "$ref": "#/components/schemas/Bookmark"
+      responses:
+        "200":
+          description: "Успешный ответ"
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/Place"
+        "400":
+          "$ref": "#/components/responses/Error400"
+        "401":
+          "$ref": "#/components/responses/Error401"
+        "404":
+          "$ref": "#/components/responses/Error404"
+        "415":
+          "$ref": "#/components/responses/Error415"
+        "503":
+          "$ref": "#/components/responses/Error503"
+  "/me/collection/{id}/favorite":
+    parameters:
+      - "$ref": "#/components/parameters/CollectionPlaceId"
+    put:
+      operationId: "setFavorite"
+      summary: "Установить или снять личное сердце"
+      security:
+        - sessionCookie: []
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              type: "object"
+              required: ["favorite"]
+              additionalProperties: false
+              properties:
+                favorite:
+                  type: "boolean"
+      responses:
+        "200":
+          "$ref": "#/components/responses/UpdatedPlace"
+        "400":
+          "$ref": "#/components/responses/Error400"
+        "401":
+          "$ref": "#/components/responses/Error401"
+        "404":
+          "$ref": "#/components/responses/Error404"
+        "415":
+          "$ref": "#/components/responses/Error415"
+        "503":
+          "$ref": "#/components/responses/Error503"
+  "/me/collection/{id}/visits":
+    parameters:
+      - "$ref": "#/components/parameters/CollectionPlaceId"
+    post:
+      operationId: "createVisit"
+      summary: "Отметить посещение"
+      description: "Первый визит снимает закладку, если она установлена. При существующем визите операция возвращает текущее состояние без изменений. Ключ действует в пределах аккаунта и хранится, пока существует связь пользователя с местом. После удаления связанного визита повтор с тем же ключом возвращает 410, даже если пользователь отметил новое посещение."
+      security:
+        - sessionCookie: []
+      parameters:
+        - name: "Idempotency-Key"
+          in: "header"
+          required: true
+          schema:
+            type: "string"
+            pattern: "^[A-Za-z0-9_-]{8,100}$"
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              "$ref": "#/components/schemas/VisitCreation"
+      responses:
+        "200":
+          "$ref": "#/components/responses/UpdatedPlace"
+        "201":
+          description: "Визит создан. Ответ содержит текущее состояние карточки."
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/Place"
+        "400":
+          "$ref": "#/components/responses/Error400"
+        "401":
+          "$ref": "#/components/responses/Error401"
+        "404":
+          "$ref": "#/components/responses/Error404"
+        "409":
+          "$ref": "#/components/responses/Error409"
+        "410":
+          description: "Визит, связанный с ключом, уже удалён (visit_deleted)."
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/Error"
+        "415":
+          "$ref": "#/components/responses/Error415"
+        "503":
+          "$ref": "#/components/responses/Error503"
+  "/me/collection/{id}/visits/{visitId}":
+    parameters:
+      - "$ref": "#/components/parameters/CollectionPlaceId"
+      - name: "visitId"
+        in: "path"
+        required: true
+        schema:
+          type: "integer"
+          format: "int64"
+          minimum: 1
+    patch:
+      operationId: "updateVisit"
+      summary: "Заменить оценку и заметку своего визита"
+      description: "Пропуск оценки или заметки очищает соответствующее поле."
+      security:
+        - sessionCookie: []
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              "$ref": "#/components/schemas/VisitInput"
+      responses:
+        "200":
+          "$ref": "#/components/responses/UpdatedPlace"
+        "400":
+          "$ref": "#/components/responses/Error400"
+        "401":
+          "$ref": "#/components/responses/Error401"
+        "404":
+          "$ref": "#/components/responses/Error404"
+        "415":
+          "$ref": "#/components/responses/Error415"
+        "503":
+          "$ref": "#/components/responses/Error503"
+    delete:
+      operationId: "deleteVisit"
+      summary: "Удалить свой визит"
+      description: "Снятая этим визитом закладка восстанавливается. Повтор по ID ранее удалённого своего визита возвращает текущее состояние карточки и сохраняет более новый визит, если он есть."
+      security:
+        - sessionCookie: []
+      responses:
+        "200":
+          "$ref": "#/components/responses/UpdatedPlace"
+        "401":
+          "$ref": "#/components/responses/Error401"
+        "404":
+          "$ref": "#/components/responses/Error404"
+        "503":
+          "$ref": "#/components/responses/Error503"
+  "/me/collection/{id}/note":
+    parameters:
+      - name: "id"
+        in: "path"
+        required: true
+        schema:
+          type: "integer"
+          format: "int64"
+          minimum: 1
+    put:
+      operationId: "setNote"
+      summary: "Сохранить личную заметку"
+      security:
+        - sessionCookie: []
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              "$ref": "#/components/schemas/Note"
+      responses:
+        "200":
+          description: "Успешный ответ"
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/Place"
+        "400":
+          "$ref": "#/components/responses/Error400"
+        "401":
+          "$ref": "#/components/responses/Error401"
+        "404":
+          "$ref": "#/components/responses/Error404"
+        "415":
+          "$ref": "#/components/responses/Error415"
+        "503":
+          "$ref": "#/components/responses/Error503"
+  "/recommendations":
+    get:
+      operationId: listRecommendations
+      summary: Подобрать места
+      security: [{}, {sessionCookie: []}]
+      parameters:
+        - name: source
+          in: query
+          schema: {type: string, enum: [all, mine, new], default: all}
+        - name: budget
+          in: query
+          schema: {type: integer, minimum: 0, maximum: 2147483647}
+          description: Пустое значение отключает критерий. Ноль означает «Бесплатно».
+        - name: minutes
+          in: query
+          schema: {type: integer, minimum: 1, maximum: 720}
+        - name: radiusM
+          in: query
+          schema: {type: integer, minimum: 1, maximum: 50000}
+          description: Целые метры по прямой от выбранной точки. Для режима device требуется пара координат.
+        - name: origin
+          in: query
+          schema: {type: string, enum: [voykovskaya, device]}
+          description: "Без режима и координат используется выход № 4 станции «Войковская». Координаты включают режим устройства при отсутствии явно выбранного режима."
+        - name: latitude
+          in: query
+          schema: {type: number, minimum: -90, maximum: 90}
+          description: Передаётся вместе с longitude.
+        - name: longitude
+          in: query
+          schema: {type: number, minimum: -180, maximum: 180}
+          description: Передаётся вместе с latitude.
+        - name: interest
+          in: query
+          style: form
+          explode: true
+          schema:
+            type: array
+            maxItems: 20
+            items: {type: string, minLength: 1, maxLength: 80}
+      responses:
+        "200":
+          description: Подтверждённые и непроверяемые результаты
+          content:
+            application/json:
+              schema: {"$ref": "#/components/schemas/Recommendation"}
+        "400": {"$ref": "#/components/responses/Error400"}
+        "401": {"$ref": "#/components/responses/Error401"}
+        "503": {"$ref": "#/components/responses/Error503"}
+  "/recommendation-interests":
+    get:
+      operationId: listRecommendationInterests
+      summary: Получить доступные интересы для подбора
+      security: [{}, {sessionCookie: []}]
+      responses:
+        "200":
+          description: Теги и категории доступных мест
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [interests]
+                properties:
+                  interests:
+                    type: array
+                    items: {type: string}
+        "503": {"$ref": "#/components/responses/Error503"}
+  "/me/recommendation-preferences":
+    get:
+      operationId: getRecommendationPreferences
+      summary: Получить последние применённые параметры аккаунта
+      security: [{sessionCookie: []}]
+      responses:
+        "200":
+          description: Сохранённые параметры или null при первом использовании
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - {"$ref": "#/components/schemas/RecommendationSettings"}
+                  - {type: "null"}
+        "401": {"$ref": "#/components/responses/Error401"}
+        "503": {"$ref": "#/components/responses/Error503"}
+    put:
+      operationId: setRecommendationPreferences
+      summary: Сохранить параметры подбора отдельно от интересов профиля
+      security: [{sessionCookie: []}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {"$ref": "#/components/schemas/RecommendationSettings"}
+      responses:
+        "200":
+          description: Применённые параметры
+          content:
+            application/json:
+              schema: {"$ref": "#/components/schemas/RecommendationSettings"}
+        "400": {"$ref": "#/components/responses/Error400"}
+        "401": {"$ref": "#/components/responses/Error401"}
+        "415": {"$ref": "#/components/responses/Error415"}
+        "503": {"$ref": "#/components/responses/Error503"}
+components:
+  parameters:
+    CollectionPlaceId:
+      name: "id"
+      in: "path"
+      required: true
+      schema:
+        type: "integer"
+        format: "int64"
+        minimum: 1
+  securitySchemes:
+    sessionCookie:
+      type: "apiKey"
+      in: "cookie"
+      name: "svoy_session"
+  schemas:
+    Error:
+      type: "object"
+      required: ["code"]
+      properties:
+        code:
+          type: "string"
+        fields:
+          type: "object"
+          additionalProperties:
+            type: "string"
+    User:
+      type: "object"
+      required: ["id","username","email"]
+      properties:
+        id:
+          type: "integer"
+          format: "int64"
+        username:
+          type: "string"
+        email:
+          type: "string"
+          format: "email"
+    PlacePatch:
+      type: "object"
+      description: Координаты передаются парой, два null очищают координаты.
+      minProperties: 1
+      additionalProperties: false
+      properties:
+        latitude: {type: [number, "null"], minimum: -90, maximum: 90}
+        longitude: {type: [number, "null"], minimum: -180, maximum: 180}
+        name:
+          type: "string"
+          maxLength: 200
+          description: "Можно очистить, если у личного места остаётся ссылка."
+        category:
+          type: "string"
+          maxLength: 80
+        description:
+          type: "string"
+          maxLength: 3000
+        address:
+          type: "string"
+          maxLength: 300
+        url:
+          type: "string"
+          maxLength: 2048
+          description: "Абсолютный HTTP(S) URL или пустая строка для очистки."
+        priceRub:
+          type: ["integer","null"]
+          minimum: 0
+          maximum: 2147483647
+        minMinutes:
+          type: ["integer","null"]
+          minimum: 1
+          maximum: 2147483647
+        recommendedMinutes:
+          type: ["integer","null"]
+          minimum: 1
+          maximum: 2147483647
+    Place:
+      type: "object"
+      properties:
+        id:
+          type: "integer"
+          format: "int64"
+        name:
+          type: "string"
+          description: "Пустая строка у личной карточки по ссылке без названия."
+        category:
+          type: "string"
+        address:
+          type: "string"
+        priceRub:
+          type: ["integer","null"]
+          minimum: 0
+          description: "null для неизвестной цены, 0 для бесплатного места."
+        sourceUrl:
+          type: "string"
+        verifiedOn:
+          type: "string"
+        description:
+          type: "string"
+        url:
+          type: "string"
+        latitude:
+          type: ["number","null"]
+        longitude:
+          type: ["number","null"]
+        minMinutes:
+          type: ["integer","null"]
+        recommendedMinutes:
+          type: ["integer","null"]
+        owned:
+          type: "boolean"
+        bookmarked:
+          type: "boolean"
+        favorite:
+          type: "boolean"
+          description: "Личная отметка текущего пользователя."
+        note:
+          type: "string"
+          description: "Только заметка текущего пользователя. Для гостя значение пустое."
+        visit:
+          oneOf:
+            - "$ref": "#/components/schemas/Visit"
+            - type: "null"
+          description: "Только визит текущего пользователя, если он есть."
+        publicRating:
+          type: ["number","null"]
+          minimum: 1
+          maximum: 5
+          description: "Среднее действующих оценок публичного места. null при отсутствии оценок или для личного места."
+        ratingCount:
+          type: "integer"
+          minimum: 0
+          description: "Число действующих оценок публичного места. Для личного места равно 0."
+        photo:
+          type: [object, "null"]
+          required: [url, sourceUrl, author, license, licenseUrl]
+          properties:
+            url: {type: string}
+            sourceUrl: {type: string, format: uri}
+            author: {type: string}
+            license: {type: string}
+            licenseUrl: {type: string, format: uri}
+        qualityRating:
+          type: [object, "null"]
+          description: "Публичная независимая оценка условий оказания услуг, отдельно от оценок визитов."
+          required: [score, year, sourceUrl]
+          properties:
+            score: {type: number, minimum: 0, maximum: 100}
+            year: {type: integer}
+            sourceUrl: {type: string, format: uri}
+      required: ["id","name","category","address","priceRub","sourceUrl","verifiedOn","description","url","latitude","longitude","minMinutes","recommendedMinutes","owned","bookmarked","favorite","note","visit","publicRating","ratingCount","photo","qualityRating"]
+    Visit:
+      type: "object"
+      required: ["id","rating","note","visitedAt"]
+      properties:
+        id:
+          type: "integer"
+          format: "int64"
+        rating:
+          "$ref": "#/components/schemas/VisitRating"
+        note:
+          type: "string"
+        visitedAt:
+          type: "string"
+          format: "date-time"
+    VisitRating:
+      type: ["integer","null"]
+      minimum: 1
+      maximum: 5
+    VisitInput:
+      type: "object"
+      additionalProperties: false
+      properties:
+        rating:
+          "$ref": "#/components/schemas/VisitRating"
+        note:
+          type: ["string","null"]
+          maxLength: 3000
+    VisitCreation:
+      type: "object"
+      additionalProperties: false
+      properties:
+        rating:
+          "$ref": "#/components/schemas/VisitRating"
+        note:
+          type: ["string","null"]
+          maxLength: 3000
+        favorite:
+          type: "boolean"
+          description: "Явное целевое значение сердца. При пропуске сохраняется текущее состояние."
+    Collection:
+      type: "object"
+      required: ["items","counts"]
+      properties:
+        items:
+          type: "array"
+          description: "Уникальные места с закладкой, визитом или сердцем. Отметки определяют членство в каждом списке независимо."
+          items:
+            "$ref": "#/components/schemas/Place"
+        counts:
+          type: "object"
+          required: ["total","want","visited","favorites"]
+          properties:
+            total:
+              type: "integer"
+              minimum: 0
+              description: "Число уникальных мест в объединении трёх списков."
+            want:
+              type: "integer"
+              minimum: 0
+            visited:
+              type: "integer"
+              minimum: 0
+            favorites:
+              type: "integer"
+              minimum: 0
+    PlaceList:
+      type: "object"
+      required: ["items"]
+      properties:
+        items:
+          type: "array"
+          items:
+            "$ref": "#/components/schemas/Place"
+    Register:
+      type: "object"
+      required: ["username","email","password"]
+      additionalProperties: false
+      properties:
+        username:
+          type: "string"
+          pattern: "^[a-zA-Zа-яА-ЯёЁ0-9_]{3,24}$"
+        email:
+          type: "string"
+          format: "email"
+          maxLength: 254
+        password:
+          type: "string"
+          format: "password"
+          minLength: 8
+          description: "Хотя бы одна цифра, заглавная и строчная буквы."
+    Login:
+      type: "object"
+      required: ["identifier","password"]
+      additionalProperties: false
+      properties:
+        identifier:
+          type: "string"
+          description: "Username или email без учёта регистра."
+        password:
+          type: "string"
+          format: "password"
+    Link:
+      type: "object"
+      required: ["url"]
+      additionalProperties: false
+      properties:
+        mode:
+          const: "link"
+        url:
+          type: "string"
+          format: "uri"
+          maxLength: 2048
+          description: "Абсолютный HTTP(S) URL, включая Instagram Reels."
+        name:
+          type: "string"
+          maxLength: 200
+          description: "Если оставить пустым, интерфейс показывает домен исходной ссылки."
+        category:
+          type: "string"
+          maxLength: 80
+          description: "Существующая или новая категория личного места."
+        note:
+          type: "string"
+          maxLength: 3000
+    Bookmark:
+      type: "object"
+      required: ["bookmark"]
+      additionalProperties: false
+      properties:
+        bookmark:
+          type: "boolean"
+    Note:
+      type: "object"
+      required: ["note"]
+      additionalProperties: false
+      properties:
+        note:
+          type: "string"
+          maxLength: 3000
+          description: "Пустая строка очищает заметку."
+    PlanCreation:
+      type: object
+      additionalProperties: false
+      required: [budgetRub, availableMinutes, stops]
+      properties:
+        budgetRub: {type: integer, minimum: 0, maximum: 2147483647}
+        availableMinutes: {type: integer, minimum: 1, maximum: 720}
+        stops:
+          type: array
+          minItems: 2
+          maxItems: 3
+          uniqueItems: true
+          items: {"$ref": "#/components/schemas/NewPlanStop"}
+    PlanUpdate:
+      type: object
+      additionalProperties: false
+      required: [budgetRub, availableMinutes, version, stops]
+      properties:
+        budgetRub: {type: integer, minimum: 0, maximum: 2147483647}
+        availableMinutes: {type: integer, minimum: 1, maximum: 720}
+        version: {type: integer, format: int64, minimum: 1}
+        stops:
+          type: array
+          minItems: 2
+          maxItems: 3
+          uniqueItems: true
+          description: Ровно один идентификатор на строку. Порядок массива определяет позиции. Места уникальны и при смешанных ссылках.
+          items:
+            oneOf:
+              - {"$ref": "#/components/schemas/NewPlanStop"}
+              - type: object
+                additionalProperties: false
+                required: [stopId]
+                properties:
+                  stopId: {type: integer, format: int64, minimum: 1, description: Строка этого плана, в том числе недоступная}
+    NewPlanStop:
+      type: object
+      additionalProperties: false
+      required: [placeId]
+      properties:
+        placeId: {type: integer, format: int64, minimum: 1}
+    Plan:
+      type: object
+      required: [id, budgetRub, availableMinutes, version, createdAt, updatedAt, stops, summary]
+      properties:
+        id: {type: integer, format: int64}
+        budgetRub: {type: integer, minimum: 0, maximum: 2147483647}
+        availableMinutes: {type: integer, minimum: 1, maximum: 720}
+        version: {type: integer, format: int64, minimum: 1}
+        createdAt: {type: string, format: date-time}
+        updatedAt: {type: string, format: date-time}
+        stops:
+          type: array
+          minItems: 2
+          maxItems: 3
+          items: {"$ref": "#/components/schemas/PlanStop"}
+        summary:
+          type: object
+          description: Сводка только по посещениям. Общий бюджет применяется без допуска.
+          required: [price, minimum, recommended]
+          properties:
+            price: {"$ref": "#/components/schemas/PlanTotal"}
+            minimum: {"$ref": "#/components/schemas/PlanTotal"}
+            recommended: {"$ref": "#/components/schemas/PlanTotal"}
+    PlanStop:
+      type: object
+      required: [stopId, placeId, name, fallbackName, owned, priceRub, minMinutes, recommendedMinutes]
+      properties:
+        stopId: {type: integer, format: int64, minimum: 1}
+        placeId: {type: [integer, "null"], format: int64, description: "null у недоступной остановки"}
+        name: {type: string, description: Текущее отображаемое имя или резервное имя}
+        fallbackName: {type: string}
+        owned: {type: boolean}
+        priceRub: {type: [integer, "null"], minimum: 0, description: "0 означает бесплатно, null означает неизвестную цену"}
+        minMinutes: {type: [integer, "null"], minimum: 1}
+        recommendedMinutes: {type: [integer, "null"], minimum: 1}
+    PlanTotal:
+      type: object
+      required: [known, missing, over]
+      properties:
+        known: {type: integer, format: int64, minimum: 0, description: Сумма известных значений}
+        missing: {type: integer, minimum: 0, maximum: 3}
+        over: {type: integer, format: int64, minimum: 0, description: Превышение по известной части}
+    RecommendationSettings:
+      type: object
+      additionalProperties: false
+      properties:
+        source: {type: string, enum: [all, mine, new], default: all}
+        budget: {type: [integer, "null"], minimum: 0, maximum: 2147483647}
+        minutes: {type: [integer, "null"], minimum: 1, maximum: 720}
+        radiusM: {type: [integer, "null"], minimum: 1, maximum: 50000}
+        interests:
+          type: array
+          maxItems: 20
+          items: {type: string, minLength: 1, maxLength: 80}
+    Recommendation:
+      type: object
+      required: [confirmed, incomplete, bestId, candidateCount]
+      properties:
+        confirmed:
+          type: array
+          items: {"$ref": "#/components/schemas/RecommendationMatch"}
+        incomplete:
+          type: array
+          items: {"$ref": "#/components/schemas/RecommendationMatch"}
+        bestId: {type: [integer, "null"], format: int64}
+        candidateCount: {type: integer, minimum: 0}
+    RecommendationMatch:
+      type: object
+      required: [place, distanceM, reasons, missing]
+      properties:
+        place: {"$ref": "#/components/schemas/Place"}
+        distanceM: {type: [number, "null"], minimum: 0}
+        missing:
+          type: array
+          items: {enum: [price, duration, distance, interests]}
+        reasons:
+          type: array
+          items:
+            type: object
+            required: [code]
+            properties:
+              code:
+                enum: [free, budget_within, budget_over, short_visit, time_within, distance_within, interests_match, in_collection]
+              amount:
+                type: integer
+                description: Доплата в рублях для budget_over или рекомендуемые минуты для short_visit.
+              tags:
+                type: array
+                items: {type: string}
+  responses:
+    SavedPlan:
+      description: Личный план с текущими данными. При повторе создания возвращается тот же ID.
+      content:
+        application/json:
+          schema: {"$ref": "#/components/schemas/Plan"}
+    PlanNotFound:
+      description: План отсутствует или недоступен. При записи также отвечает за недоступное добавляемое место.
+      content:
+        application/json:
+          schema: {"$ref": "#/components/schemas/Error"}
+    UpdatedPlace:
+      description: "Текущее состояние карточки и личных отметок."
+      content:
+        "application/json":
+          schema:
+            "$ref": "#/components/schemas/Place"
+    Error400:
+      description: "Запрос не прошёл проверку"
+      content:
+        "application/json":
+          schema:
+            "$ref": "#/components/schemas/Error"
+    Error401:
+      description: "Требуется вход или неверные реквизиты"
+      content:
+        "application/json":
+          schema:
+            "$ref": "#/components/schemas/Error"
+    Error404:
+      description: "Место отсутствует или недоступно"
+      content:
+        "application/json":
+          schema:
+            "$ref": "#/components/schemas/Error"
+    Error409:
+      description: "Конфликт данных"
+      content:
+        "application/json":
+          schema:
+            "$ref": "#/components/schemas/Error"
+    Error415:
+      description: "Требуется JSON"
+      content:
+        "application/json":
+          schema:
+            "$ref": "#/components/schemas/Error"
+    Error429:
+      description: "Слишком много попыток"
+      content:
+        "application/json":
+          schema:
+            "$ref": "#/components/schemas/Error"
+    Error503:
+      description: "Операция PostgreSQL недоступна"
+      content:
+        "application/json":
+          schema:
+            "$ref": "#/components/schemas/Error"

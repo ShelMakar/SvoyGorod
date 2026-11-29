@@ -1,0 +1,74 @@
+[
+  {
+    "key": "vorovsky-park",
+    "name": "Парк имени Воровского",
+    "category": "Прогулки",
+    "address": "Ленинградское шоссе, 10 (ориентир)",
+    "sourceUrl": "https://www.openstreetmap.org/way/28381713",
+    "verifiedOn": "2026-11-29",
+    "latitude": 55.819906,
+    "longitude": 37.50166
+  },
+  {
+    "key": "novopodmoskovny-square",
+    "name": "Сквер в 1-м Новоподмосковном переулке",
+    "category": "Прогулки",
+    "address": "1-й Новоподмосковный переулок",
+    "sourceUrl": "https://www.openstreetmap.org/way/451109842",
+    "verifiedOn": "2026-11-29",
+    "latitude": 55.817229,
+    "longitude": 37.502827
+  },
+  {
+    "key": "pokrovskoe-streshnevo",
+    "name": "Парк «Покровское-Стрешнево»",
+    "category": "Прогулки",
+    "address": "Вход со стороны 5-го Войковского проезда",
+    "sourceUrl": "https://museum.cpm.moscow/museums/278",
+    "verifiedOn": "2026-11-28"
+  },
+  {
+    "key": "sokol",
+    "name": "Посёлок художников «Сокол»",
+    "category": "Прогулки",
+    "address": "Улица Шишкина (ориентир)",
+    "sourceUrl": "https://mosmuseum.ru/tours/p/sokol/",
+    "verifiedOn": "2026-11-28"
+  },
+  {
+    "key": "library-21",
+    "name": "Центральная библиотека № 21",
+    "category": "Культура",
+    "address": "Улица Клары Цеткин, 11 (ориентир)",
+    "sourceUrl": "https://kulturasao.ru/",
+    "verifiedOn": "2026-11-28"
+  },
+  {
+    "key": "cinema-park",
+    "name": "Синема Парк Метрополис",
+    "category": "Культура",
+    "address": "Ленинградское шоссе, 16А, стр. 4, 3-й этаж",
+    "sourceUrl": "https://www.openstreetmap.org/node/612933375",
+    "verifiedOn": "2026-11-29",
+    "latitude": 55.824073,
+    "longitude": 37.497856
+  },
+  {
+    "key": "surf-metropolis",
+    "name": "Surf Coffee × Metropolis",
+    "category": "Еда",
+    "address": "Ленинградское шоссе, 16А, стр. 4, 2-й этаж",
+    "sourceUrl": "https://www.openstreetmap.org/node/11668826641",
+    "verifiedOn": "2026-11-29",
+    "latitude": 55.823775,
+    "longitude": 37.495213
+  },
+  {
+    "key": "surf-swallow",
+    "name": "Surf Coffee × Swallow",
+    "category": "Еда",
+    "address": "Ленинградское шоссе, 16А, стр. 4",
+    "sourceUrl": "https://www.surfcoffee.ru/swallow",
+    "verifiedOn": "2026-11-28"
+  }
+]
