@@ -796,6 +796,10 @@ components:
           type: ["integer","null"]
           minimum: 0
           description: "null для неизвестной цены, 0 для бесплатного места."
+        demoPriceRub:
+          type: integer
+          minimum: 0
+          description: "Демонстрационная цена публичного места, если фактическая цена неизвестна. Используется в каталоге и подборе."
         sourceUrl:
           type: "string"
         verifiedOn:

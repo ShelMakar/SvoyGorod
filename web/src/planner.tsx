@@ -9,6 +9,7 @@ import type { DraftStop, PlannerContext, PlannerLocation } from './planner-model
 import { PlannerPicker } from './planner-picker'
 import { PlanTotals, StopValues } from './planner-summary'
 import { useLoad } from './use-load'
+import { Icon } from './icons'
 import './planner.css'
 
 type Navigate = (location: PlannerLocation, replace?: boolean) => void
@@ -17,7 +18,9 @@ const dateLabel = new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'lon
 const statusIs = (error: unknown, status: number) => error instanceof RequestError && error.status === status
 
 export function PlanEntry({ place, scope, onClick }: { place: Place; scope: string; onClick: () => void }) {
-  return <button type="button" className="secondary" data-plan-entry={`${scope}-${place.id}`} aria-label={`В план: ${placeName(place)}`} onClick={onClick}>В план</button>
+  return <button type="button" className="secondary plan-entry" data-plan-entry={`${scope}-${place.id}`} aria-label={`В план: ${placeName(place)}`} onClick={onClick}>
+    <Icon name="plan" /><span>В план</span>
+  </button>
 }
 
 function LoadError({ text, retry }: { text: string; retry: () => void }) {
@@ -371,7 +374,7 @@ function PlannerEditor({ user, originalPlan, seed, context, replaceIndex, title,
   }
 
   return <>
-    <a className="back" href={fromPlace ? '/' : plansHref} onClick={(event) => {
+    <a className="back" href={fromPlace ? '/?tab=catalog' : plansHref} onClick={(event) => {
       event.preventDefault()
       trigger.current = event.currentTarget
       if (dirty) setLeave({ proceed: exit }); else exit()

@@ -3,7 +3,9 @@ import type { ReactNode } from 'react'
 import { request, RequestError } from './api'
 import type { Place } from './api'
 import { Dialog } from './forms'
-import { placeName, PlacePhoto, PlaceQuality } from './place-content'
+import { ExternalLink, placeName, PlacePhoto, PlacePrice, PlaceRating } from './place-content'
+import { Icon } from './icons'
+import type { IconName } from './icons'
 
 type Source = 'all' | 'mine' | 'new'
 export type Settings = {
@@ -43,6 +45,7 @@ function ResultPager({ count, page, onPage }: { count: number; page: number; onP
 const defaults: Settings = { source: 'all', budget: null, minutes: null, radiusM: null, interests: [] }
 const sourceLabels: Record<Source, string> = { all: 'Везде', mine: 'Мои места', new: 'Новые места' }
 const titles: Record<Setting, string> = { budget: 'Бюджет', minutes: 'Время', radiusM: 'Расстояние', interests: 'Интересы' }
+const settingIcons: Record<Setting, IconName> = { budget: 'wallet', minutes: 'clock', radiusM: 'pin', interests: 'coffee' }
 const limits = {
   budget: { min: 0, max: 2147483647, label: 'Бюджет, ₽', presets: [0, 500, 1000, 1500, 3000] },
   minutes: { min: 1, max: 720, label: 'Доступное время, мин', presets: [30, 60, 120, 240] },
@@ -117,8 +120,10 @@ function SettingsDialog({ field, settings, interests, signedIn, close, apply }: 
   const [draft, setDraft] = useState(settings)
   const fields = field === 'all' ? (Object.keys(titles) as Setting[]) : [field]
   return (
-    <Dialog title={field === 'all' ? 'Параметры подбора' : titles[field]} close={close}>
-      <form onSubmit={(event) => { event.preventDefault(); apply(draft) }}>
+    <Dialog title={field === 'all' ? 'Настройка подбора' : titles[field]} close={close}
+      className={field === 'all' ? 'settings-dialog settings-full' : 'settings-dialog'}>
+      <form className="settings-layout" onSubmit={(event) => { event.preventDefault(); apply(draft) }}>
+        <div className="settings-fields">
         {fields.map((name) => name === 'interests' ? (
           <fieldset key={name}>
             <legend>Интересы</legend>
@@ -159,11 +164,20 @@ function SettingsDialog({ field, settings, interests, signedIn, close, apply }: 
             {Object.entries(sourceLabels).map(([key, label]) => <option key={key} value={key} disabled={key === 'mine' && !signedIn}>{label}</option>)}
           </select>
         </label>}
-        <div className="actions">
+        </div>
+        <aside className={field === 'all' ? 'settings-aside surface' : 'settings-aside'}>
+          {field === 'all' && <><h3>Текущий подбор</h3><dl>
+            {fields.map((name) => <div key={name}>
+              <dt><Icon name={settingIcons[name]} /> {titles[name]}</dt><dd>{valueLabel(name, draft)}</dd>
+            </div>)}
+            <div><dt>Источник</dt><dd>{sourceLabels[draft.source]}</dd></div>
+          </dl></>}
+          <div className="settings-buttons">
           <button>Применить</button>
           <button type="button" className="secondary" onClick={close}>Отмена</button>
           {field === 'all' && <button type="button" className="secondary" onClick={() => setDraft(defaults)}>Сбросить</button>}
-        </div>
+          </div>
+        </aside>
       </form>
     </Dialog>
   )
@@ -178,10 +192,11 @@ type ViewProps = {
   onEdit: (place: Place) => void
   renderPlanAction: (place: Place, query: string) => ReactNode
   onSignIn: () => void
-  priceLabel: (price: Place['priceRub']) => string
+  home?: boolean
+  discovery?: ReactNode
 }
 
-export function RecommendationView({ userId, sessionReady, revision, renderBookmark, renderPlanAction, placeHref, onEdit, onSignIn, priceLabel }: ViewProps) {
+export function RecommendationView({ userId, sessionReady, revision, renderBookmark, renderPlanAction, placeHref, onEdit, onSignIn, home, discovery }: ViewProps) {
   const [initialRoute] = useState(() => new URLSearchParams(window.location.search))
   const [settings, setSettings] = useState<Settings>(() => readFromURL(initialRoute))
   const [initialized, setInitialized] = useState(false)
@@ -196,6 +211,7 @@ export function RecommendationView({ userId, sessionReady, revision, renderBookm
   const [locationError, setLocationError] = useState('')
   const [response, setResponse] = useState<{ key: string; value?: Recommendation; error?: unknown } | null>(null)
   const [pages, setPages] = useState({ key: '', confirmed: 1, incomplete: 1 })
+  const [expandedAlternatives, setExpandedAlternatives] = useState<string | null>(null)
   const [openIncomplete, setOpenIncomplete] = useState<{ query: string; open: boolean } | null>(null)
   const preferenceKey = 'svoy-gorod:recommendations:' + (userId ?? 'guest')
   const preferenceWrites = useRef(Promise.resolve())
@@ -311,7 +327,7 @@ export function RecommendationView({ userId, sessionReady, revision, renderBookm
         } catch { setFeedback('Не удалось сохранить параметры в аккаунте. Вы можете продолжить подбор.') }
       })
     }
-    params.set('tab', 'recommendations')
+    params.set('tab', home && !start ? 'home' : 'recommendations')
     if (start) params.set('run', '1')
     history.replaceState(null, '', '/?' + params.toString())
   }
@@ -345,67 +361,90 @@ export function RecommendationView({ userId, sessionReady, revision, renderBookm
 
   const confirmedPage = groupPage('confirmed', alternatives.length)
   const incompletePage = groupPage('incomplete', results?.incomplete.length ?? 0)
+  const showAllAlternatives = expandedAlternatives === paginationKey
 
   function resultCard(item: Result, featured = false) {
-    const className = 'surface recommendation-card' + (featured ? ' recommendation-featured' : '')
-    const featuredDistance = featured && !item.place.photo ? item.distanceM : null
+    const className = 'recommendation-card' + (featured ? ' surface recommendation-featured' : '')
     return (
-      <article className={className + (item.place.photo ? ' recommendation-with-photo' : '')} key={item.place.id}>
+      <article className={className} key={item.place.id}>
+        <a className="recommendation-photo" href={placeHref(item.place)} tabIndex={-1} aria-hidden="true">
+          <PlacePhoto place={item.place} placeholder />
+        </a>
         <div className="recommendation-card-body">
-          {featured && <p className="recommendation-best-label">Лучший вариант</p>}
-          {item.place.category && <p className="recommendation-category">{item.place.category}</p>}
-          <h3><a href={placeHref(item.place)}>{placeName(item.place)}</a></h3>
-          <p className="recommendation-meta">{priceLabel(item.place.priceRub)}{featuredDistance === null && item.distanceM !== null && <> · {distanceLabel(item.distanceM)} по прямой</>}</p>
-          <PlaceQuality place={item.place} />
-          {!!item.reasons.length && <ul className="reasons">{item.reasons.map((reason) => <li key={reason.code}>{reasonText(reason)}</li>)}</ul>}
+          <div className="recommendation-card-heading">
+            <h3><a href={placeHref(item.place)}>{placeName(item.place)}</a></h3>{renderBookmark(item.place)}
+          </div>
+          {(item.place.category || item.place.visit || item.place.bookmarked) && <p className="recommendation-category">
+            {[item.place.category, item.place.visit ? 'Посещено' : item.place.bookmarked ? 'Из твоих мест' : ''].filter(Boolean).join(' · ')}
+          </p>}
+          {featured && item.place.description && <p className="recommendation-description">{item.place.description}</p>}
+          <div className="recommendation-meta">
+            {item.distanceM !== null && <span><Icon name="pin" /> {distanceLabel(item.distanceM)} по прямой</span>}
+            <span><Icon name="wallet" /> <PlacePrice place={item.place} compact /></span>
+            {(item.place.recommendedMinutes ?? item.place.minMinutes) !== null && <span><Icon name="clock" /> {item.place.recommendedMinutes ?? item.place.minMinutes} мин</span>}
+          </div>
+          <PlaceRating place={item.place} />
+          {!!item.reasons.length && <div className="reason-panel">
+            {featured && <strong>Почему подходит</strong>}
+            <ul className="reasons">{item.reasons.map((reason) => <li key={reason.code} className={reason.code === 'budget_over' ? 'reason-warning' : undefined}>
+              <Icon name="check" /> {reasonText(reason)}
+              {item.place.demoPriceRub != null && ['free', 'budget_within', 'budget_over'].includes(reason.code) && ' (демо-цена)'}
+            </li>)}</ul>
+          </div>}
           {!!item.missing.length && <ul className="missing">{item.missing.map((key) => <li key={key}>{missingTitles[key] ?? key}</li>)}</ul>}
           <div className="actions recommendation-card-actions">
-            {renderBookmark(item.place)}
             {renderPlanAction(item.place, query)}
             {item.place.owned && !!item.missing.length && <button type="button" onClick={() => onEdit(item.place)}>Дополнить информацию</button>}
           </div>
+          {featured && <a href={placeHref(item.place)} className="button-link recommendation-detail">Подробнее о месте <Icon name="arrow" /></a>}
         </div>
-        {item.place.photo && <div className="recommendation-photo"><PlacePhoto place={item.place} /></div>}
-        {featuredDistance !== null && <div className="recommendation-distance">
-          <strong>{distanceLabel(featuredDistance)}</strong>
-          <span>По прямой</span>
-        </div>}
       </article>
     )
   }
 
-  if (!initialized) return <p role="status">Загружаем настройки…</p>
+  const showHero = !run
+  if (!initialized) return <><h1 id="page-title" tabIndex={-1}>Куда сходить сегодня?</h1><p role="status">Загружаем настройки…</p></>
   return (
     <>
-      <section className="surface recommendation-controls" aria-label="Быстрый подбор">
-        <div className="actions recommendation-chips">
-          {(Object.keys(titles) as Setting[]).map((field) => (
-            <button type="button" key={field} className="secondary" onClick={() => openSettings(field)}>
-              <span>{titles[field]}</span>
-              <strong>{valueLabel(field, settings)}</strong>
-            </button>
-          ))}
-        </div>
-        <div className="actions recommendation-actions">
-          <label className="field">Точка отсчёта
+      {!showHero && <header className="results-heading">
+        <h1 id="page-title" tabIndex={-1}>Результаты рекомендаций</h1>
+        {results && <p>Подходящие места: <strong>{results.confirmed.length}</strong></p>}
+      </header>}
+      <section className={showHero ? 'surface recommendation-controls home-hero' : 'recommendation-controls result-controls'} aria-label="Параметры подбора">
+        <div className="recommendation-origin">
+          <label><Icon name="pin" /><span className="sr-only">Точка отсчёта</span>
             <select value={origin} onChange={(event) => changeOrigin(event.target.value as Origin)}>
-              <option value="voykovskaya">Войковская, выход № 4</option>
+              <option value="voykovskaya">Москва, Войковская · выход № 4</option>
               <option value="device">Моя геопозиция</option>
             </select>
           </label>
           {origin === 'device' && <button type="button" className="secondary" disabled={locating} onClick={locate}>
             {locating ? 'Определяем геопозицию…' : location ? 'Обновить геопозицию' : 'Определить геопозицию'}
           </button>}
-          <label className="field">Источник
-            <select value={settings.source} onChange={(event) => apply({ ...settings, source: event.target.value as Source }, true)}>
-              {Object.entries(sourceLabels).map(([key, label]) => <option value={key} key={key} disabled={key === 'mine' && userId === null}>{label}</option>)}
-            </select>
-          </label>
-          <div className="actions recommendation-submit">
-            <button type="button" className="secondary" onClick={() => openSettings('all')}>Все параметры</button>
-            <button type="button" onClick={() => apply(settings, true)}>Подобрать места</button>
-          </div>
         </div>
+        {showHero && <div className="hero-heading">
+          <h1 id="page-title" tabIndex={-1}>Куда сходить сегодня?</h1>
+          <p>Подберём места под время, бюджет и интересы.</p>
+        </div>}
+        <div className="actions recommendation-chips">
+          {(Object.keys(titles) as Setting[]).map((field) => (
+            <button type="button" key={field} className="secondary" onClick={() => openSettings(field)}>
+              <Icon name={settingIcons[field]} /><span><span className="chip-label">{titles[field]}</span><strong>{valueLabel(field, settings)}</strong></span>
+            </button>
+          ))}
+          <button className="text-button" type="button" onClick={() => openSettings('all')}><Icon name="filter" /> {showHero ? 'Все параметры' : 'Изменить параметры'}</button>
+        </div>
+        <div className="recommendation-actions">
+          {(!showHero || !home || settings.source !== 'all') && <div className="source-switch" role="group" aria-label="Источник мест">
+            {(Object.entries(sourceLabels) as [Source, string][]).map(([key, label]) => <button type="button" key={key}
+              disabled={key === 'mine' && userId === null} aria-pressed={settings.source === key}
+              onClick={() => apply({ ...settings, source: key }, true)}>{label}</button>)}
+          </div>}
+          {showHero && <button type="button" className="hero-submit" onClick={() => apply(settings, true)}>Подобрать места <Icon name="arrow" /></button>}
+        </div>
+        {showHero && <small className="hero-credit"><ExternalLink href="https://commons.wikimedia.org/wiki/File:Moscow._VDNKh_DSC_3753_2350.jpg">Фото Alexxx1979</ExternalLink>
+          {' · '}<ExternalLink href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</ExternalLink>
+        </small>}
         {origin === 'device' && locationError && <p role="status">{locationError}</p>}
         {feedback && <p role="status">{feedback}</p>}
       </section>
@@ -423,20 +462,23 @@ export function RecommendationView({ userId, sessionReady, revision, renderBookm
         </section>
       ) : results && <>
         <section className="recommendation-section" aria-label="Подтверждённые результаты">
-          <h2>Подходящие места <span className="count">{results.confirmed.length}</span></h2>
-          {best && resultCard(best, true)}
-          {alternatives.length > 0 && <>
-            <div className="recommendation-section-header">
-              <h3 ref={confirmedHeading} tabIndex={-1}>Другие варианты</h3>
-              <ResultPager count={alternatives.length} page={confirmedPage} onPage={(page) => changePage('confirmed', page)} />
+          {best && <div><h2>Лучший вариант</h2>{resultCard(best, true)}</div>}
+          {alternatives.length > 0 && <div className="recommendation-alternatives">
+            <div className="section-heading">
+              <h2 ref={confirmedHeading} tabIndex={-1}>Другие варианты <span className="count">{alternatives.length}</span></h2>
+              {alternatives.length > pageSize && <button type="button" className="secondary" aria-expanded={showAllAlternatives}
+                aria-controls="confirmed-alternatives" onClick={() => setExpandedAlternatives(showAllAlternatives ? null : paginationKey)}>
+                {showAllAlternatives ? 'Свернуть' : 'Показать все'}
+              </button>}
             </div>
-            <div className="recommendation-list">
-              {alternatives.slice((confirmedPage - 1) * pageSize, confirmedPage * pageSize).map((item) => resultCard(item))}
+            <div className="surface recommendation-list" id="confirmed-alternatives">
+              {(showAllAlternatives ? alternatives : alternatives.slice((confirmedPage - 1) * pageSize, confirmedPage * pageSize)).map((item) => resultCard(item))}
+              {!showAllAlternatives && <ResultPager count={alternatives.length} page={confirmedPage} onPage={(page) => changePage('confirmed', page)} />}
             </div>
-          </>}
-          {!results.confirmed.length && <p>{results.candidateCount === 0 && settings.source === 'mine'
+          </div>}
+          {!results.confirmed.length && <div className="surface empty-state"><Icon name="compass" /><p>{results.candidateCount === 0 && settings.source === 'mine'
             ? 'В «Моих местах» пока нет карточек. Откройте каталог или выберите другой источник.'
-            : results.incomplete.length ? 'Подтверждённых совпадений пока нет.' : 'Пока не нашли подходящее место. Попробуйте изменить параметры.'}</p>}
+            : results.incomplete.length ? 'Подтверждённых совпадений пока нет.' : 'Пока не нашли подходящее место. Попробуйте изменить параметры.'}</p></div>}
         </section>
         {!!results.incomplete.length && <details className="surface recommendation-incomplete"
           open={openIncomplete?.query === query ? openIncomplete.open : !results.confirmed.length || attempt === 0 && initialRoute.has(pageParam.incomplete)}
@@ -453,6 +495,7 @@ export function RecommendationView({ userId, sessionReady, revision, renderBookm
           </div>
         </details>}
       </>)}
+      {showHero && discovery}
       {showSettings && <SettingsDialog field={showSettings} settings={settings} interests={interests} signedIn={userId !== null}
         close={closeSettings} apply={(next) => { apply(next, run || next.source !== settings.source); closeSettings() }} />}
     </>

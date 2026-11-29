@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"context"
 	"errors"
+	"slices"
 	"time"
 
 	"github.com/jackc/pgx/v5"
@@ -14,6 +15,7 @@ var ErrRequestConflict = errors.New("creation key already used for another reque
 
 type PlaceDetail struct {
 	Place
+	DemoPriceRUB  *int32         `json:"demoPriceRub,omitempty"`
 	Description   string         `json:"description"`
 	URL           string         `json:"url"`
 	Latitude      *float64       `json:"latitude"`
@@ -31,6 +33,13 @@ type PlaceDetail struct {
 	QualityRating *QualityRating `json:"qualityRating"`
 }
 
+func (p PlaceDetail) FilterPrice() *int32 {
+	if p.PriceRUB != nil {
+		return p.PriceRUB
+	}
+	return p.DemoPriceRUB
+}
+
 type Visit struct {
 	ID        int64     `json:"id"`
 	Rating    *int16    `json:"rating"`
@@ -45,7 +54,7 @@ const placeColumns = `
 	p.min_minutes, p.recommended_minutes, p.owner_id IS NOT NULL,
 	coalesce(up.bookmark, false), coalesce(up.favorite, false), coalesce(up.note, ''),
 	own_visit.id, own_visit.rating, coalesce(own_visit.note, ''), own_visit.visited_at,
-	ratings.average, coalesce(ratings.count, 0), p.photo, p.quality_rating`
+	ratings.average, coalesce(ratings.count, 0), p.photo, p.quality_rating, p.seed_key`
 
 const placeJoins = `
 	FROM places p
@@ -61,11 +70,17 @@ func scanPlace(row pgx.Row, extra ...any) (PlaceDetail, error) {
 	var visit Visit
 	var visitID *int64
 	var visitedAt *time.Time
+	var seedKey *string
 	fields := []any{&p.ID, &p.Name, &p.Category, &p.Address, &p.PriceRUB, &p.SourceURL, &p.VerifiedOn,
 		&p.Description, &p.URL, &p.Latitude, &p.Longitude, &p.MinMinutes, &p.Recommended, &p.Owned,
 		&p.Bookmarked, &p.Favorite, &p.Note, &visitID, &visit.Rating, &visit.Note, &visitedAt,
-		&p.PublicRating, &p.RatingCount, &p.Photo, &p.QualityRating}
+		&p.PublicRating, &p.RatingCount, &p.Photo, &p.QualityRating, &seedKey}
 	err := row.Scan(append(fields, extra...)...)
+	if err == nil && !p.Owned && p.PriceRUB == nil && seedKey != nil {
+		if price, ok := catalogDemoPrices[*seedKey]; ok {
+			p.DemoPriceRUB = &price
+		}
+	}
 	if err == nil && visitID != nil {
 		visit.ID, visit.VisitedAt = *visitID, *visitedAt
 		p.Visit = &visit
@@ -78,9 +93,16 @@ func SearchPlaces(ctx context.Context, pool *pgxpool.Pool, userID int64, search,
 		WHERE p.owner_id IS NULL
 		  AND strpos(lower(p.name), lower($2)) > 0
 		  AND ($3 = '' OR p.category = $3)
-		  AND ($4::integer IS NULL OR p.price_rub <= $4)
+		  AND ($4::integer IS NULL OR p.price_rub IS NULL OR p.price_rub <= $4)
 		ORDER BY p.name COLLATE "C", p.id`, userID, search, category, maxPrice)
-	return collectPlaces(rows, err)
+	items, err := collectPlaces(rows, err)
+	if err != nil || maxPrice == nil {
+		return items, err
+	}
+	return slices.DeleteFunc(items, func(place PlaceDetail) bool {
+		price := place.FilterPrice()
+		return price == nil || *price > *maxPrice
+	}), nil
 }
 
 func FindPlace(ctx context.Context, pool *pgxpool.Pool, userID, placeID int64, ownedOnly bool) (PlaceDetail, error) {

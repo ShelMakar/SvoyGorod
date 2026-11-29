@@ -133,7 +133,7 @@ func (a *api) recommendations(w http.ResponseWriter, r *http.Request) {
 			tags = append(tags, category)
 		}
 		candidate := recommendation.Candidate{
-			ID: place.ID, Price: place.PriceRUB, Minimum: place.MinMinutes, Recommended: place.Recommended,
+			ID: place.ID, Price: place.FilterPrice(), Minimum: place.MinMinutes, Recommended: place.Recommended,
 			Tags: tags, Known: item.Known, PublicRating: place.PublicRating,
 		}
 		if place.Visit != nil {

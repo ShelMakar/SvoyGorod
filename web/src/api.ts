@@ -8,6 +8,7 @@ export type Place = {
   category: string
   address: string
   priceRub: number | null
+  demoPriceRub?: number
   sourceUrl: string
   verifiedOn: string
   description: string

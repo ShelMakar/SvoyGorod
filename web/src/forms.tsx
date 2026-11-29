@@ -2,7 +2,8 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { FormEvent, ReactNode } from 'react'
 import { RequestError, request } from './api'
 import type { Place, User } from './api'
-import { placeName } from './place-content'
+import { placeName, PlacePhoto } from './place-content'
+import { Icon } from './icons'
 
 const messages: Record<string, string> = {
   invalid_credentials: 'Проверьте имя пользователя или email и пароль.',
@@ -109,7 +110,7 @@ export function Dialog({ title, children, close, className, onEscape }: {
       }}>
       <header className="dialog-header">
         <h2 id="panel-title" tabIndex={-1}>{title}</h2>
-        <button type="button" className="secondary" onClick={() => dismiss(close)} aria-label="Закрыть">×</button>
+        <button type="button" className="secondary icon-button" onClick={() => dismiss(close)} aria-label="Закрыть"><Icon name="close" /></button>
       </header>
       {children}
     </dialog>
@@ -122,13 +123,14 @@ export function AuthForm({ onSuccess }: { onSuccess: (user: User) => void }) {
   const form = useForm()
   const text = (data: FormData, field: string) => String(data.get(field) ?? '')
   return (
-    <form aria-busy={form.busy} onSubmit={(event) => void form.submit(event, async (data) => {
+    <form className="auth-form" aria-busy={form.busy} onSubmit={(event) => void form.submit(event, async (data) => {
       const password = text(data, 'password')
       const body = register
         ? { username: text(data, 'username'), email: text(data, 'email'), password }
         : { identifier: text(data, 'identifier'), password }
       onSuccess(await request<User>(register ? '/auth/register' : '/auth/login', { method: 'POST', body }))
     })}>
+      <p className="muted">{register ? 'Создайте аккаунт, чтобы собирать свои места.' : 'Войдите, чтобы продолжить с того же места.'}</p>
       {register ? (
         <>
           <Field name="username" label="Имя пользователя" error={form.error}>
@@ -151,9 +153,9 @@ export function AuthForm({ onSuccess }: { onSuccess: (user: User) => void }) {
       </Field>
       <label className="check"><input type="checkbox" checked={showPassword} onChange={(event) => setShowPassword(event.target.checked)} /> Показать пароль</label>
       <Feedback form={form} />
-      <div className="actions">
+      <div className="auth-actions">
         <button disabled={form.busy}>{register ? 'Создать аккаунт' : 'Войти'}</button>
-        <button type="button" className="secondary" disabled={form.busy} onClick={() => setRegister(!register)}>
+        <button type="button" className="text-button" disabled={form.busy} onClick={() => setRegister(!register)}>
           {register ? 'У меня есть аккаунт' : 'Зарегистрироваться'}
         </button>
       </div>
@@ -270,14 +272,14 @@ export function VisitForm({ place, onSuccess, close }: { place: Place; onSuccess
       }
       onSuccess()
     })}>
-      <p className="visit-place">{placeName(place)}</p>
+      <div className="visit-place"><PlacePhoto place={place} placeholder /><span>{placeName(place)}</span></div>
       <fieldset>
         <legend>Личная оценка (необязательно)</legend>
         <div className="stars">
           {[1, 2, 3, 4, 5].map((value) => (
             <button key={value} className="secondary" type="button" aria-label={'Оценка ' + value}
               aria-pressed={rating === value} disabled={form.busy} onClick={() => setRating(value)}>
-              {rating !== null && value <= rating ? '★' : '☆'}
+              <Icon name="star" filled={rating !== null && value <= rating} />
             </button>
           ))}
         </div>
@@ -289,7 +291,7 @@ export function VisitForm({ place, onSuccess, close }: { place: Place; onSuccess
       </Field>
       {!visit && <button className="secondary favorite" type="button" aria-label="Любимое в этом визите"
         aria-pressed={isFavorite} disabled={form.busy} onClick={() => setFavorite(!isFavorite)}>
-        <span aria-hidden="true">{isFavorite ? '♥' : '♡'}</span> {isFavorite ? 'В любимых' : 'Добавить в любимые'}
+        <Icon name="heart" filled={isFavorite} /> {isFavorite ? 'В любимых' : 'Добавить в любимые'}
       </button>}
       <Feedback form={form} />
       <div className="actions">
