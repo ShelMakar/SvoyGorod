@@ -9,10 +9,9 @@
 /.idea/
 *.code-workspace
 /.codex/
-/.agents/
+/.agents/skills/design-taste-frontend/
 /AGENTS.md
 /skills-lock.json
-
 
 # Dependencies, builds and caches
 /bin/
