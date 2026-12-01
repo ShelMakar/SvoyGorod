@@ -6,7 +6,7 @@ import (
 	"net/http"
 	"strconv"
 
-	"svoy-gorod/internal/storage"
+	"github.com/ShelMakar/SvoyGorod/internal/storage"
 )
 
 func (a *api) favorite(w http.ResponseWriter, r *http.Request) {

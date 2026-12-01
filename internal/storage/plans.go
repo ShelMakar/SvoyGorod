@@ -8,9 +8,9 @@ import (
 	"strings"
 	"time"
 
+	"github.com/ShelMakar/SvoyGorod/internal/planner"
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
-	"svoy-gorod/internal/planner"
 )
 
 var (

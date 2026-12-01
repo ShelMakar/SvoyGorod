@@ -7,7 +7,7 @@ import (
 	"net/http"
 	"strings"
 
-	"svoy-gorod/internal/storage"
+	"github.com/ShelMakar/SvoyGorod/internal/storage"
 )
 
 type planBody struct {

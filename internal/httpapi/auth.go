@@ -13,10 +13,10 @@ import (
 	"sync"
 	"time"
 
+	"github.com/ShelMakar/SvoyGorod/internal/storage"
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgconn"
 	"golang.org/x/crypto/bcrypt"
-	"svoy-gorod/internal/storage"
 )
 
 const sessionCookie = "svoy_session"

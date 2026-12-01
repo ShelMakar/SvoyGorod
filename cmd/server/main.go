@@ -13,8 +13,8 @@ import (
 
 	"github.com/jackc/pgx/v5/pgxpool"
 
-	"svoy-gorod/internal/httpapi"
-	"svoy-gorod/internal/storage"
+	"github.com/ShelMakar/SvoyGorod/internal/httpapi"
+	"github.com/ShelMakar/SvoyGorod/internal/storage"
 )
 
 func main() {

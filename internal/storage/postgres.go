@@ -12,8 +12,8 @@ import (
 	"github.com/jackc/pgx/v5/stdlib"
 	"github.com/pressly/goose/v3"
 
-	"svoy-gorod/internal/storage/db"
-	"svoy-gorod/internal/storage/dbsql"
+	"github.com/ShelMakar/SvoyGorod/internal/storage/db"
+	"github.com/ShelMakar/SvoyGorod/internal/storage/dbsql"
 )
 
 type Place struct {

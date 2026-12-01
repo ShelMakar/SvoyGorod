@@ -11,9 +11,9 @@ import (
 	"testing"
 	"time"
 
+	"github.com/ShelMakar/SvoyGorod/internal/planner"
+	"github.com/ShelMakar/SvoyGorod/internal/storage"
 	"github.com/jackc/pgx/v5/pgxpool"
-	"svoy-gorod/internal/planner"
-	"svoy-gorod/internal/storage"
 )
 
 func TestPlansWithPostgres(t *testing.T) {

@@ -8,8 +8,8 @@ import (
 	"strconv"
 	"strings"
 
-	"svoy-gorod/internal/recommendation"
-	"svoy-gorod/internal/storage"
+	"github.com/ShelMakar/SvoyGorod/internal/recommendation"
+	"github.com/ShelMakar/SvoyGorod/internal/storage"
 )
 
 func recommendationOrigin(query url.Values) (*recommendation.Point, string) {

@@ -12,8 +12,8 @@ import (
 	"testing"
 	"time"
 
+	"github.com/ShelMakar/SvoyGorod/internal/storage"
 	"github.com/jackc/pgx/v5/pgxpool"
-	"svoy-gorod/internal/storage"
 )
 
 func TestCatalogAndVisitsWithPostgres(t *testing.T) {

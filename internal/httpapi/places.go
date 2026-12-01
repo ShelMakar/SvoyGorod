@@ -11,9 +11,9 @@ import (
 	"strings"
 	"unicode/utf8"
 
+	"github.com/ShelMakar/SvoyGorod/internal/storage"
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgconn"
-	"svoy-gorod/internal/storage"
 )
 
 var requestKey = regexp.MustCompile(`^[A-Za-z0-9_-]{8,100}$`)

@@ -11,9 +11,9 @@ import (
 	"strconv"
 	"time"
 
+	"github.com/ShelMakar/SvoyGorod/internal/storage"
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
-	"svoy-gorod/internal/storage"
 )
 
 type api struct {

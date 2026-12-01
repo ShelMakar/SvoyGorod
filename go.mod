@@ -1,4 +1,4 @@
-module svoy-gorod
+module github.com/ShelMakar/SvoyGorod
 
 go 1.26.5
 
