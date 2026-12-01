@@ -28,7 +28,7 @@ cd SvoyGorod
 docker compose up -d --build --wait
 ```
 
-Compose собирает `svoy-gorod-frontend:0.7.0` и `svoy-gorod-app:0.7.0` из отдельных многостадийных Dockerfile. Образ фронтенда передаёт готовый веб-клиент в образ приложения. На сервере запускаются приложение и PostgreSQL. Версии Go, Node.js, Alpine и PostgreSQL указаны тегами в Dockerfile и Compose.
+Compose собирает `svoy-gorod-frontend:1.1.0` и `svoy-gorod-app:1.1.0` из отдельных многостадийных Dockerfile. Образ фронтенда передаёт готовый веб-клиент в образ приложения. На сервере запускаются приложение и PostgreSQL. Версии Go, Node.js, Alpine и PostgreSQL указаны тегами в Dockerfile и Compose.
 
 При первом запуске приложение применяет миграции и загружает стартовый каталог. Чтобы остановить сервис с сохранением данных, выполните `docker compose stop`. Для повторного запуска готовых образов используйте `docker compose up -d --no-build --wait`. По умолчанию приложение открывается на [localhost:8080](http://localhost:8080). Если вы изменили `APP_PORT` в `.env`, используйте выбранный порт.
 
