@@ -9,4 +9,4 @@
 | Каталог и коллекция | [Карточка на мобильном](07-explore-details-mobile.png), [карточка на широком экране](08-explore-details-desktop.png), [коллекция и визит](09-collection-add-rating.png) |
 | Аккаунт | [Профиль и авторизация](10-profile-auth-white-reference.png) |
 
-Рабочий интерфейс показан в [материалах проверки](../evidence/collection-visited.png).
+Снимок рабочего интерфейса сделан после отметки визита в парк имени Воровского из публичного каталога. [Результат демонстрационного прогона](../evidence/collection-visited.png)

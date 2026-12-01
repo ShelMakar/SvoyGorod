@@ -1,5 +1,7 @@
 services:
   frontend:
+    image: svoy-gorod-frontend:1.1.0
+    pull_policy: never
     build:
       context: ..
       dockerfile: build/package/frontend.Dockerfile
@@ -7,6 +9,7 @@ services:
 
   db:
     image: postgres:17.9-alpine
+    restart: unless-stopped
     environment:
       POSTGRES_DB: svoy_gorod
       POSTGRES_USER: svoy_gorod
@@ -15,15 +18,21 @@ services:
       - pgdata:/var/lib/postgresql/data
     healthcheck:
       test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "svoy_gorod", "-d", "svoy_gorod"]
-      interval: 2s
+      start_period: 10s
+      start_interval: 500ms
+      interval: 10s
       timeout: 3s
-      retries: 30
+      retries: 6
   app:
+    image: svoy-gorod-app:1.1.0
+    pull_policy: never
     build:
       context: ..
       dockerfile: build/package/backend.Dockerfile
       additional_contexts:
         frontend: service:frontend
+    restart: unless-stopped
+    read_only: true
     environment:
       DATABASE_URL: postgres://svoy_gorod@db:5432/svoy_gorod?sslmode=disable
       PGPASSWORD: "${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD before running Compose}"
@@ -34,9 +43,11 @@ services:
       - "127.0.0.1:${APP_PORT:-8080}:8080"
     healthcheck:
       test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/api/v1/health"]
-      interval: 2s
+      start_period: 10s
+      start_interval: 500ms
+      interval: 10s
       timeout: 3s
-      retries: 30
+      retries: 6
 
 volumes:
   pgdata:

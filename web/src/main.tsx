@@ -360,7 +360,16 @@ function App() {
   const result = useLoad<Place | { items: Place[]; counts?: Collection['counts'] }>(endpoint, revision)
   const personalResult = useLoad<Collection>(user && (onHome || section === 'profile') ? '/me/collection' : null, revision)
 
-  function refresh() { setRevision((previous) => previous + 1) }
+  const refresh = useCallback(() => setRevision((previous) => previous + 1), [])
+
+  useEffect(() => {
+    function refreshRestoredPage(event: PageTransitionEvent) {
+      // Browser Back can restore a collection snapshot from before a visit was saved.
+      if (event.persisted) refresh()
+    }
+    window.addEventListener('pageshow', refreshRestoredPage)
+    return () => window.removeEventListener('pageshow', refreshRestoredPage)
+  }, [refresh])
 
   function close() {
     if (saving.current) return
